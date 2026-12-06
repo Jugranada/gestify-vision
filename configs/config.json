@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "dataset": {
+    "repository": "cj-mills/hagrid-classification-512p-no-gesture-150k",
+    "revision": "70afa88ad4d25ce1402e76b6f6b10c00eb44e7fa",
+    "source_split": "train",
+    "license": "CC-BY-SA-4.0",
+    "available_images": 153735,
+    "available_classes": 19,
+    "samples_per_class": 1000,
+    "ratios": {
+      "train": 0.7,
+      "valid": 0.2,
+      "test": 0.1
+    },
+    "counts": {
+      "train": 8400,
+      "valid": 2400,
+      "test": 1200
+    },
+    "seed": 42
+  },
+  "classes": [
+    {
+      "id": 0,
+      "hagrid_label_id": 4,
+      "class_name": "like",
+      "gesture_name": "Pulgar arriba",
+      "message": "Estoy bien"
+    },
+    {
+      "id": 1,
+      "hagrid_label_id": 1,
+      "class_name": "dislike",
+      "gesture_name": "Pulgar abajo",
+      "message": "No me siento bien"
+    },
+    {
+      "id": 2,
+      "hagrid_label_id": 13,
+      "class_name": "stop",
+      "gesture_name": "Palma abierta",
+      "message": "Detener"
+    },
+    {
+      "id": 3,
+      "hagrid_label_id": 7,
+      "class_name": "ok",
+      "gesture_name": "Señal de OK",
+      "message": "Entendido"
+    },
+    {
+      "id": 4,
+      "hagrid_label_id": 0,
+      "class_name": "call",
+      "gesture_name": "Señal de llamada",
+      "message": "Necesito asistencia"
+    },
+    {
+      "id": 5,
+      "hagrid_label_id": 2,
+      "class_name": "fist",
+      "gesture_name": "Puño cerrado",
+      "message": "Cancelar"
+    },
+    {
+      "id": 6,
+      "hagrid_label_id": 12,
+      "class_name": "rock",
+      "gesture_name": "Cuernos",
+      "message": "Necesito cambiar de posición"
+    },
+    {
+      "id": 7,
+      "hagrid_label_id": 10,
+      "class_name": "peace",
+      "gesture_name": "Señal de paz",
+      "message": "Continuar"
+    },
+    {
+      "id": 8,
+      "hagrid_label_id": 5,
+      "class_name": "mute",
+      "gesture_name": "Señal de silencio",
+      "message": "Silencio"
+    },
+    {
+      "id": 9,
+      "hagrid_label_id": 15,
+      "class_name": "three",
+      "gesture_name": "Tres dedos",
+      "message": "Necesito agua"
+    },
+    {
+      "id": 10,
+      "hagrid_label_id": 3,
+      "class_name": "four",
+      "gesture_name": "Cuatro dedos",
+      "message": "Necesito descansar"
+    },
+    {
+      "id": 11,
+      "hagrid_label_id": 6,
+      "class_name": "no_gesture",
+      "gesture_name": "Sin gesto válido",
+      "message": "Gesto no reconocido"
+    }
+  ],
+  "model": {
+    "architecture": "mobilenet_v2",
+    "num_classes": 12,
+    "pretrained_weights": "MobileNet_V2_Weights.DEFAULT",
+    "fine_tuning": "full",
+    "selection_split": "valid",
+    "selection_metric": "macro_f1",
+    "selected_epoch": 16,
+    "checkpoint_path": "models/gestify_mobilenetv2.pth",
+    "checkpoint_sha256": null
+  },
+  "input": {
+    "width": 224,
+    "height": 224,
+    "channels": 3,
+    "color_space": "RGB",
+    "dtype": "float32",
+    "layout": "NCHW",
+    "resize": "bilinear",
+    "pixel_range": [
+      0,
+      1
+    ],
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ]
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 32,
+    "epochs": 20,
+    "learning_rate": 0.0001,
+    "optimizer": "Adam",
+    "loss": "CrossEntropyLoss"
+  },
+  "export": {
+    "format": "executorch",
+    "dtype": "float32",
+    "backend": "xnnpack",
+    "input_shape": [
+      1,
+      3,
+      224,
+      224
+    ],
+    "output_shape": [
+      1,
+      12
+    ],
+    "output_type": "logits",
+    "path": "models/gestify_mobilenetv2.pte"
+  },
+  "inference": {
+    "acceptance_threshold": 0.7,
+    "threshold_validated": false,
+    "neutral_class_id": 11,
+    "rejection_message": "Gesto no reconocido"
+  }
+}

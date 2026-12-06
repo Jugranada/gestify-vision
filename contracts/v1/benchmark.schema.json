@@ -1,0 +1,290 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Benchmark PyTorch–ExecuTorch en CPU v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "checkpoint_sha256",
+    "pte_sha256",
+    "environment",
+    "protocol",
+    "pytorch",
+    "executorch",
+    "parity",
+    "reduction_percent",
+    "speedup"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "checkpoint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "pte_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "device",
+        "cpu",
+        "os",
+        "python",
+        "torch",
+        "torchvision",
+        "executorch"
+      ],
+      "properties": {
+        "device": {
+          "const": "cpu"
+        },
+        "cpu": {
+          "type": "string",
+          "minLength": 1
+        },
+        "os": {
+          "type": "string",
+          "minLength": 1
+        },
+        "python": {
+          "type": "string",
+          "minLength": 1
+        },
+        "torch": {
+          "type": "string",
+          "minLength": 1
+        },
+        "torchvision": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executorch": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "input_shape",
+        "batch_size",
+        "dtype",
+        "inputs_description",
+        "warmup_iterations",
+        "measured_iterations",
+        "memory_method"
+      ],
+      "properties": {
+        "input_shape": {
+          "const": [
+            1,
+            3,
+            224,
+            224
+          ]
+        },
+        "batch_size": {
+          "const": 1
+        },
+        "dtype": {
+          "const": "float32"
+        },
+        "inputs_description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "warmup_iterations": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "measured_iterations": {
+          "type": "integer",
+          "minimum": 2
+        },
+        "memory_method": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "pytorch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "version",
+        "threads",
+        "file_size_bytes",
+        "peak_rss_bytes",
+        "model_load_ms",
+        "latency_ms"
+      ],
+      "properties": {
+        "backend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "file_size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "peak_rss_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "model_load_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mean",
+            "median",
+            "std"
+          ],
+          "properties": {
+            "mean": {
+              "type": "number",
+              "minimum": 0
+            },
+            "median": {
+              "type": "number",
+              "minimum": 0
+            },
+            "std": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "executorch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "backend",
+        "version",
+        "threads",
+        "file_size_bytes",
+        "peak_rss_bytes",
+        "model_load_ms",
+        "latency_ms"
+      ],
+      "properties": {
+        "backend": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "threads": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "file_size_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "peak_rss_bytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "model_load_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "mean",
+            "median",
+            "std"
+          ],
+          "properties": {
+            "mean": {
+              "type": "number",
+              "minimum": 0
+            },
+            "median": {
+              "type": "number",
+              "minimum": 0
+            },
+            "std": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "parity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "samples",
+        "top1_agreement",
+        "max_absolute_logit_difference"
+      ],
+      "properties": {
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "top1_agreement": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "max_absolute_logit_difference": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "reduction_percent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_size",
+        "ram",
+        "latency"
+      ],
+      "properties": {
+        "file_size": {
+          "type": "number"
+        },
+        "ram": {
+          "type": "number"
+        },
+        "latency": {
+          "type": "number"
+        }
+      }
+    },
+    "speedup": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    }
+  }
+}

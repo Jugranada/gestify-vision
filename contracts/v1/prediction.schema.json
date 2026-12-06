@@ -1,0 +1,131 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Respuesta de inferencia Gestify Vision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "class_id",
+    "class_name",
+    "gesture_name",
+    "message",
+    "confidence",
+    "probabilities",
+    "recognized",
+    "inference_time_ms",
+    "rejection_reason"
+  ],
+  "properties": {
+    "class_id": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 11
+    },
+    "class_name": {
+      "type": "string",
+      "enum": [
+        "like",
+        "dislike",
+        "stop",
+        "ok",
+        "call",
+        "fist",
+        "rock",
+        "peace",
+        "mute",
+        "three",
+        "four",
+        "no_gesture"
+      ]
+    },
+    "gesture_name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "message": {
+      "type": "string",
+      "minLength": 1
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "probabilities": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "recognized": {
+      "type": "boolean"
+    },
+    "inference_time_ms": {
+      "type": "number",
+      "minimum": 0
+    },
+    "rejection_reason": {
+      "enum": [
+        "no_gesture",
+        "low_confidence",
+        null
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "class_id": {
+            "const": 11
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "class_name": {
+            "const": "no_gesture"
+          },
+          "recognized": {
+            "const": false
+          },
+          "rejection_reason": {
+            "const": "no_gesture"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "recognized": {
+            "const": false
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "message": {
+            "const": "Gesto no reconocido"
+          },
+          "rejection_reason": {
+            "enum": [
+              "no_gesture",
+              "low_confidence"
+            ]
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "rejection_reason": {
+            "const": null
+          }
+        }
+      }
+    }
+  ]
+}

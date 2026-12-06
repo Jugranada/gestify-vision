@@ -1,0 +1,398 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Configuración de Gestify Vision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset",
+    "classes",
+    "model",
+    "input",
+    "training",
+    "export",
+    "inference"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repository",
+        "revision",
+        "source_split",
+        "license",
+        "available_images",
+        "available_classes",
+        "samples_per_class",
+        "ratios",
+        "counts",
+        "seed"
+      ],
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "source_split": {
+          "const": "train"
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "available_images": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "available_classes": {
+          "type": "integer",
+          "minimum": 12
+        },
+        "samples_per_class": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "ratios": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "train",
+            "valid",
+            "test"
+          ],
+          "properties": {
+            "train": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "valid": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "test": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "train",
+            "valid",
+            "test"
+          ],
+          "properties": {
+            "train": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "valid": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "test": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "hagrid_label_id",
+          "class_name",
+          "gesture_name",
+          "message"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "hagrid_label_id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 18
+          },
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "like",
+              "dislike",
+              "stop",
+              "ok",
+              "call",
+              "fist",
+              "rock",
+              "peace",
+              "mute",
+              "three",
+              "four",
+              "no_gesture"
+            ]
+          },
+          "gesture_name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "num_classes",
+        "pretrained_weights",
+        "fine_tuning",
+        "selection_split",
+        "selection_metric",
+        "selected_epoch",
+        "checkpoint_path",
+        "checkpoint_sha256"
+      ],
+      "properties": {
+        "architecture": {
+          "const": "mobilenet_v2"
+        },
+        "num_classes": {
+          "const": 12
+        },
+        "pretrained_weights": {
+          "type": "string",
+          "minLength": 1
+        },
+        "fine_tuning": {
+          "const": "full"
+        },
+        "selection_split": {
+          "const": "valid"
+        },
+        "selection_metric": {
+          "const": "macro_f1"
+        },
+        "selected_epoch": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "checkpoint_path": {
+          "type": "string",
+          "minLength": 1
+        },
+        "checkpoint_sha256": {
+          "oneOf": [
+            {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "channels",
+        "color_space",
+        "dtype",
+        "layout",
+        "resize",
+        "pixel_range",
+        "mean",
+        "std"
+      ],
+      "properties": {
+        "width": {
+          "const": 224
+        },
+        "height": {
+          "const": 224
+        },
+        "channels": {
+          "const": 3
+        },
+        "color_space": {
+          "const": "RGB"
+        },
+        "dtype": {
+          "const": "float32"
+        },
+        "layout": {
+          "const": "NCHW"
+        },
+        "resize": {
+          "const": "bilinear"
+        },
+        "pixel_range": {
+          "const": [
+            0,
+            1
+          ]
+        },
+        "mean": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "std": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "training": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "seed",
+        "batch_size",
+        "epochs",
+        "learning_rate",
+        "optimizer",
+        "loss"
+      ],
+      "properties": {
+        "seed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "batch_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "epochs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "learning_rate": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "optimizer": {
+          "const": "Adam"
+        },
+        "loss": {
+          "const": "CrossEntropyLoss"
+        }
+      }
+    },
+    "export": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "dtype",
+        "backend",
+        "input_shape",
+        "output_shape",
+        "output_type",
+        "path"
+      ],
+      "properties": {
+        "format": {
+          "const": "executorch"
+        },
+        "dtype": {
+          "const": "float32"
+        },
+        "backend": {
+          "const": "xnnpack"
+        },
+        "input_shape": {
+          "const": [
+            1,
+            3,
+            224,
+            224
+          ]
+        },
+        "output_shape": {
+          "const": [
+            1,
+            12
+          ]
+        },
+        "output_type": {
+          "const": "logits"
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "inference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acceptance_threshold",
+        "threshold_validated",
+        "neutral_class_id",
+        "rejection_message"
+      ],
+      "properties": {
+        "acceptance_threshold": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "threshold_validated": {
+          "type": "boolean"
+        },
+        "neutral_class_id": {
+          "const": 11
+        },
+        "rejection_message": {
+          "const": "Gesto no reconocido"
+        }
+      }
+    }
+  }
+}

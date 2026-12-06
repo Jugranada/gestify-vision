@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Manifiesto de particiones de Gestify Vision v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_repository",
+    "dataset_revision",
+    "source_split",
+    "samples"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset_repository": {
+      "type": "string",
+      "minLength": 1
+    },
+    "dataset_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_split": {
+      "const": "train"
+    },
+    "samples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "sample_id",
+          "source_index",
+          "class_id",
+          "class_name",
+          "split",
+          "relative_path",
+          "rgb_sha256"
+        ],
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_index": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "class_id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "like",
+              "dislike",
+              "stop",
+              "ok",
+              "call",
+              "fist",
+              "rock",
+              "peace",
+              "mute",
+              "three",
+              "four",
+              "no_gesture"
+            ]
+          },
+          "split": {
+            "enum": [
+              "train",
+              "valid",
+              "test"
+            ]
+          },
+          "relative_path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "rgb_sha256": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        }
+      }
+    }
+  }
+}

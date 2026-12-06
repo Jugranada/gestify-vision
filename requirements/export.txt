@@ -1,0 +1,6 @@
+# Cuaderno 03 y la interfaz. Combinación probada el 3 de diciembre de 2026 en CPU.
+# executorch 1.6.0 exige torch==2.15.0: en Colab, instalar y reiniciar la sesión.
+torch==2.15.0
+torchvision==0.29.2
+executorch==1.6.0
+psutil

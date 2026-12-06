@@ -1,12 +1,15 @@
-# Datos (se regeneran con scripts/prepare_dataset.py)
-gestify_dataset/
-
-# Modelo de prueba para desarrollar (el real, models/gestify_mobilenetv2.pth, sí se versiona)
-models/modelo_de_prueba.pth
-
-# Python / Jupyter
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
+# Entornos y cachés
 .venv/
 venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Imágenes (se regeneran con scripts/prepare_dataset.py)
+gestify_dataset/
+data/raw/
+data/processed/
+
+# Modelo de prueba para desarrollar. Los pesos reales (models/*.pth, models/*.pte) SÍ se versionan.
+models/modelo_de_prueba.pth

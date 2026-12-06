@@ -1,0 +1,37 @@
+{
+  "source": "stored_notebook_outputs",
+  "notebook": "notebooks/01_datos_y_entrenamiento.ipynb",
+  "notebook_sha256": "0251b06542ea5fe94e89d957e7c77596f07ec3818fd4a6a8086b5aa74e479eaf",
+  "training_output_cell": 49,
+  "epochs": 20,
+  "selected_epoch": 16,
+  "selection_split": "valid",
+  "selection_metric": "macro_f1",
+  "duration_minutes_reported": 27.59,
+  "metrics": {
+    "train": {
+      "loss": 0.0298,
+      "accuracy": 0.9913,
+      "macro_f1": 0.9913
+    },
+    "valid": {
+      "loss": 0.0646,
+      "accuracy": 0.9796,
+      "macro_f1": 0.9796
+    }
+  },
+  "figures": [
+    {
+      "path": "results/figures/train_valid_loss.png",
+      "notebook_cell": 52
+    },
+    {
+      "path": "results/figures/train_valid_macro_f1.png",
+      "notebook_cell": 55
+    },
+    {
+      "path": "results/figures/train_valid_accuracy.png",
+      "notebook_cell": 58
+    }
+  ]
+}

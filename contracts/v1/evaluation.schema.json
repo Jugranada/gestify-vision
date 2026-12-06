@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Reporte final de Test v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_revision",
+    "checkpoint_sha256",
+    "split",
+    "sample_count",
+    "test_loss",
+    "accuracy",
+    "macro_accuracy",
+    "macro_f1",
+    "per_class",
+    "confusion_matrix",
+    "predictions_path"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "dataset_revision": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "checkpoint_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "split": {
+      "const": "test"
+    },
+    "sample_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "test_loss": {
+      "type": "number",
+      "minimum": 0
+    },
+    "accuracy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "macro_accuracy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "macro_f1": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "per_class": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class_id",
+          "class_name",
+          "precision",
+          "recall",
+          "f1",
+          "support"
+        ],
+        "properties": {
+          "class_id": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 11
+          },
+          "class_name": {
+            "type": "string",
+            "enum": [
+              "like",
+              "dislike",
+              "stop",
+              "ok",
+              "call",
+              "fist",
+              "rock",
+              "peace",
+              "mute",
+              "three",
+              "four",
+              "no_gesture"
+            ]
+          },
+          "precision": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "recall": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "f1": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "support": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "confusion_matrix": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minItems": 12,
+        "maxItems": 12
+      },
+      "minItems": 12,
+      "maxItems": 12
+    },
+    "predictions_path": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -1,0 +1,2 @@
+# Dependencia probada para los contratos y las pruebas ligeras.
+jsonschema==4.26.0

@@ -1,0 +1,10 @@
+# Cuadernos 01 y 02 y scripts/prepare_dataset.py (Colab ya trae torch y torchvision).
+torch
+torchvision
+datasets
+numpy
+pandas
+Pillow
+scikit-learn
+tqdm
+matplotlib
