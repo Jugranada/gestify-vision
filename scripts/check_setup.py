@@ -5,7 +5,7 @@
     python scripts/check_setup.py --make-placeholder    # crea un modelo de prueba para desarrollar
 
 El modelo de prueba tiene la misma arquitectura y el mismo formato que el real, pero su capa final es
-aleatoria: sirve para construir la evaluación, la exportación y el Space antes de tener el .pth real.
+aleatoria: sirve para construir la evaluación, la exportación y la interfaz antes de tener el .pth real.
 """
 import argparse
 import sys

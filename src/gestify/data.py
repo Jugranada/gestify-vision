@@ -22,7 +22,7 @@ def get_train_transform():
 
 
 def get_eval_transform():
-    """Preprocesamiento de validación, test, exportación y Space. Debe ser idéntico en todos."""
+    """Preprocesamiento de validación, test, exportación e interfaz. Debe ser idéntico en todos."""
     return transforms.Compose([
         transforms.Resize((IMAGE_SIZE, IMAGE_SIZE)),
         transforms.ToTensor(),

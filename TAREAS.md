@@ -9,7 +9,7 @@ Cada integrante es dueño de **un entregable completo**, de su carpeta y de sus 
 | Juan Esteban | f) Repositorio, datos y reproducibilidad | `feat/datos` | `notebooks/01_*`, `scripts/`, `models/*.pth`, `README.md` | 1, 2, 3, 8 |
 | Julian | c) Evaluación en test + b) justificación + integrar presentación | `feat/test` | `notebooks/02_evaluacion_test.ipynb`, `reports/test/` | 4, 5, 6 |
 | Mariana | d) Exportación con ExecuTorch y benchmark | `feat/executorch` | `notebooks/03_exportacion_executorch.ipynb`, `models/*.pte`, `reports/executorch/` | 7 |
-| Thomas | e) Hugging Face Space con demo | `feat/space` | `space/` | Demo en vivo |
+| Thomas | Interfaz de predicción en Colab | `feat/interfaz` | por definir | Demo en vivo |
 
 ## Fechas
 
@@ -17,7 +17,7 @@ Cada integrante es dueño de **un entregable completo**, de su carpeta y de sus 
 | --- | --- | --- |
 | Vie 4 dic | Revisión de avance con el profesor | Todos |
 | **Sáb 5 dic** | **`models/gestify_mobilenetv2.pth` en el repo** y test publicado (desbloquea al resto) | Juan Esteban |
-| Lun 7 dic | Primeras versiones: evaluación, `.pte` y Space desplegado | Julian, Mariana, Thomas |
+| Lun 7 dic | Primeras versiones: evaluación, `.pte` e interfaz en Colab | Julian, Mariana, Thomas |
 | Mié 9 dic | Resultados finales en el README; diapositivas individuales listas | Todos |
 | Jue 10 dic | Presentación integrada; ensayo con imágenes del test al azar | Julian integra, todos ensayan |
 | Vie 11 dic | Entrega y sustentación | Todos |
@@ -37,8 +37,8 @@ Cuando llegue el real solo cambias la ruta de los pesos y vuelves a correr.
 - [ ] Confirmar si alguien guardó `gestify_mobilenetv2.pth` fuera de Colab. Si no existe, reentrenar con el cuaderno 01 (~28 min en T4).
 - [ ] Al reentrenar, aplicar dos ajustes al cuaderno 01: borrar `gestify_dataset/` antes de guardar imágenes (celda 14) y fijar `revision=` del dataset en `load_dataset`. Anotar el commit del dataset en el README.
 - [ ] Subir a `models/`: `gestify_mobilenetv2.pth`, `config.json` y `training_history.csv` (los guarda la celda 61).
-- [ ] Publicar las 1.200 imágenes de test para la demo y la evaluación. Propuesta: un dataset en Hugging Face (`Jugranada/gestify-vision-test`, carpetas por clase). Acordar con Thomas cómo las lee el Space.
-- [ ] Mantener el README: tabla de resultados, enlace del Space, cómo reproducir.
+- [ ] Dejar las 1.200 imágenes de test accesibles para la evaluación y la interfaz en Colab (forma por acordar con Thomas).
+- [ ] Mantener el README: tabla de resultados y cómo reproducir.
 - [ ] Revisar y fusionar los Pull Requests de los demás.
 - Diapositivas: 1 Planteamiento del problema · 2 Justificación de la tarea · 3 Base de datos · 8 Repositorio.
 
@@ -66,21 +66,22 @@ Plantilla: [`notebooks/03_exportacion_executorch.ipynb`](notebooks/03_exportacio
 - [ ] Medir para PyTorch, FP32 e INT8: tamaño (MB), RAM pico (MB), latencia mediana y p90 (ms).
 - [ ] Macro F1 en test de cada formato (la cuantización no debe bajar el rendimiento de forma notable).
 - [ ] `reports/executorch/benchmark.json` y una gráfica para la diapositiva.
-- [ ] Entregar a Thomas el `.pte` elegido para el Space.
+- [ ] Entregar a Thomas el modelo exportado que usará la interfaz.
 - Diapositiva: 7 Ganancia en memoria y tiempo de inferencia.
 
 Prueba previa (3 dic, pesos de prueba, CPU de 2 núcleos): `.pth` 9,20 MB y 13,7 ms → `.pte` FP32 8,93 MB y 3,4 ms → `.pte` INT8 2,49 MB y 2,8 ms. En FP32 casi no baja el tamaño; la ganancia de memoria viene de INT8.
 
-## Thomas — e) Hugging Face Space
+## Thomas — Interfaz de predicción en Colab
 
-Plantilla: [`space/app.py`](space/app.py) (interfaz armada; faltan las partes marcadas `TODO`).
+Hugging Face Spaces queda fuera del proyecto: la demo se hace directamente en Google Colab. El detalle de esta tarea se define al revisar el cuaderno actualizado.
 
-- [ ] Cargar el `.pte` con `executorch.runtime` y dejar el `.pth` como respaldo.
-- [ ] `predict`: top-3 con probabilidades, mensaje del gesto, backend usado y tiempo de inferencia.
-- [ ] Botón "Imagen aleatoria del test" (con filtro por clase) que muestre también la clase real.
-- [ ] Desplegar en Hugging Face Spaces: crear el Space (SDK Gradio), copiar `space/*`, `src/gestify/` como `gestify/`, el `.pte` y el acceso a las imágenes de test.
-- [ ] Probar con 20 imágenes del test al azar antes del jueves 10 y grabar un video corto de respaldo de la demo.
-- [ ] Poner el enlace del Space en el README.
+Lo que debe permitir, por lo que pidió el profesor (predicción en vivo sobre una muestra del test elegida al azar):
+
+- [ ] Cargar el modelo entrenado (o el exportado con ExecuTorch).
+- [ ] Mostrar una imagen del test elegida al azar (o por clase) junto con su clase real.
+- [ ] Predecir: top-3 con probabilidades y el mensaje del gesto.
+- [ ] Permitir también subir una foto propia.
+- [ ] Probar con 20 imágenes del test al azar antes del jueves 10.
 - Diapositiva: demo en vivo.
 
 ---
@@ -99,7 +100,7 @@ Cada quien hace sus diapositivas en la presentación compartida; Julian integra 
 | 6 | Rendimiento en datos de evaluación | Julian |
 | 7 | Ganancia en memoria y tiempo con ExecuTorch | Mariana |
 | 8 | Repositorio de GitHub | Juan Esteban |
-| — | Demo en vivo en el Space | Thomas |
+| — | Demo en vivo (interfaz en Colab) | Thomas |
 
 ## Cómo trabajar en el repo
 

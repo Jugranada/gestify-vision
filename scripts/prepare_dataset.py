@@ -2,7 +2,7 @@
 
 Uso (Colab o local, desde la raíz del repo):
     python scripts/prepare_dataset.py                 # 12.000 imágenes en gestify_dataset/
-    python scripts/prepare_dataset.py --splits test   # solo las 1.200 de test (para evaluar o el Space)
+    python scripts/prepare_dataset.py --splits test   # solo las 1.200 de test (para evaluar o para la interfaz)
 
 Descarga el dataset completo de Hugging Face (~3,8 GB) porque la selección usa las etiquetas de todo el split.
 Misma semilla (42), mismo muestreo y mismo orden que el cuaderno: produce los mismos archivos <indice>.jpg.

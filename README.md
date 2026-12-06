@@ -2,7 +2,7 @@
 
 Reconocimiento de gestos estáticos de la mano con visión por computador, para que una persona pueda hacer solicitudes simples sin tocar un teclado, un mouse o una pantalla.
 
-Proyecto final de **Procesamiento Digital de Imágenes** · Tarea: **clasificación multiclase de imágenes** (11 gestos + `no_gesture`) · PyTorch → ExecuTorch → Hugging Face Spaces.
+Proyecto final de **Procesamiento Digital de Imágenes** · Tarea: **clasificación multiclase de imágenes** (11 gestos + `no_gesture`) · PyTorch → ExecuTorch → interfaz de predicción en Google Colab.
 
 ![Diagrama del proyecto](docs/diagrama_proyecto.png)
 
@@ -53,7 +53,7 @@ En algunos entornos de salud, los dispositivos de entrada tradicionales son una 
 
 Curvas de entrenamiento: sección 8 del cuaderno [`01_datos_y_entrenamiento.ipynb`](notebooks/01_datos_y_entrenamiento.ipynb). La pérdida de validación llega a su mínimo (0,0646) en la época 16; después sube levemente mientras la de train sigue bajando.
 
-Demo: pendiente (enlace al Hugging Face Space).
+Demo: interfaz de predicción en Google Colab (pendiente).
 
 ## Estructura
 
@@ -67,14 +67,13 @@ gestify-vision/
 ├── scripts/
 │   ├── prepare_dataset.py   # regenera exactamente la división del cuaderno 01
 │   └── check_setup.py       # verifica el entorno; crea un modelo de prueba para desarrollar
-├── space/                # e) app de Gradio para Hugging Face Spaces → Thomas
 ├── models/               # .pth entrenado y .pte exportados
 ├── reports/              # métricas, figuras y benchmarks de cada tarea
 ├── docs/                 # diagrama y material de la presentación
 └── TAREAS.md             # reparto de trabajo, criterios de terminado y fechas
 ```
 
-`src/gestify` es la única fuente del orden de las clases y del preprocesamiento. La evaluación, la exportación y el Space lo importan de ahí para que los tres den el mismo resultado.
+`src/gestify` es la única fuente del orden de las clases y del preprocesamiento. La evaluación, la exportación y la interfaz lo importan de ahí para que las tres den el mismo resultado.
 
 ## Cómo reproducir
 
@@ -91,7 +90,7 @@ python scripts/prepare_dataset.py               # descarga HaGRID (~3,8 GB) y cr
 1. **Entrenamiento:** `notebooks/01_datos_y_entrenamiento.ipynb` → `models/gestify_mobilenetv2.pth`.
 2. **Evaluación en test:** `notebooks/02_evaluacion_test.ipynb` → `reports/test/`.
 3. **Exportación:** `notebooks/03_exportacion_executorch.ipynb` → `models/*.pte` y `reports/executorch/`. Requiere `executorch==1.6.0`, que instala `torch==2.15.0`: en Colab hay que reiniciar la sesión después de instalarlo.
-4. **Demo:** carpeta `space/` (ver [TAREAS.md](TAREAS.md)).
+4. **Interfaz de predicción:** en Google Colab (ver [TAREAS.md](TAREAS.md)).
 
 ## Equipo
 
@@ -100,7 +99,7 @@ python scripts/prepare_dataset.py               # descarga HaGRID (~3,8 GB) y cr
 | Juan Esteban Granada Cardona | f) Repositorio, datos y reproducibilidad; coordinación |
 | Julian David Morales Pineda | c) Evaluación en test y b) justificación; integra la presentación |
 | Mariana Zuluaga Yepes | d) Exportación con ExecuTorch y benchmark |
-| Thomas Pedrahita Jaramillo | e) Hugging Face Space |
+| Thomas Pedrahita Jaramillo | Interfaz de predicción en Colab |
 
 Detalle, fechas y criterios de terminado en [TAREAS.md](TAREAS.md).
 

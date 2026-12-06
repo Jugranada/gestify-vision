@@ -1,4 +1,4 @@
-"""Gestify Vision: código compartido entre el entrenamiento, la evaluación, la exportación y el Space."""
+"""Gestify Vision: código compartido entre el entrenamiento, la evaluación, la exportación y la interfaz."""
 from .config import (
     CLASS_NAMES,
     CLASS_TO_IDX,

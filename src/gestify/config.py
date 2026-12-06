@@ -1,8 +1,8 @@
 """Configuración compartida de Gestify Vision.
 
 Fuente única de verdad para el orden de las clases, los mensajes y el preprocesamiento.
-La evaluación (cuaderno 02), la exportación (cuaderno 03) y el Space deben importar de aquí:
-si el orden de CLASS_NAMES cambia, las predicciones del Space quedan con la etiqueta equivocada.
+La evaluación (cuaderno 02), la exportación (cuaderno 03) y la interfaz deben importar de aquí:
+si el orden de CLASS_NAMES cambia, las predicciones de la interfaz quedan con la etiqueta equivocada.
 
 Valores copiados del cuaderno 01_datos_y_entrenamiento.ipynb (celdas 3, 4 y 21).
 """
