@@ -1,4 +1,4 @@
-"""Modelo de Gestify Vision: MobileNetV2 con la capa final cambiada a 12 clases (cuaderno 01, celda 33)."""
+"""Modelo de Gestify Vision: MobileNetV2 con la capa final cambiada a 12 clases (cuaderno 01, apartado 4.1)."""
 from pathlib import Path
 
 import torch

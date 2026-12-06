@@ -1,27 +1,30 @@
 # Interfaz de predicción en Colab
 
-**Estado.** Pendiente. Reemplaza al Hugging Face Space del enunciado: la demostración se hace directamente en Google Colab. El detalle de la tarea se define al revisar el cuaderno de Colab actualizado.
+**Responsable:** Thomas · **Tareas:** GV-06, GV-13, GV-14, GV-15, GV-26 · **Estado:** pendiente.
 
-## Qué debe hacer
+Reemplaza al Hugging Face Space del enunciado. La guía corregida del profesor («Parte 2 · Despliegue de la Aplicación ExecuTorch con Gradio») explica el cambio: publicar un Space de Gradio en el hardware gratuito ahora devuelve `402 Payment Required` (exige suscripción PRO). La alternativa del profesor es ejecutar **el mismo `app.py` de Gradio en Colab** y exponerlo con un enlace público temporal (`share=True`), consumiendo además su API con `gradio_client`.
 
-1. Clonar el repositorio en Colab e importar `src/gestify` para usar el mismo orden de clases, mensajes y preprocesamiento que el entrenamiento.
-2. Cargar el `.pte` de `models/` con ExecuTorch Runtime. El `.pth` sirve de respaldo si ExecuTorch falla.
-3. Recibir una imagen de dos formas:
-   - subida por el usuario (o tomada con la cámara, si el entorno lo permite);
-   - una imagen del Test elegida por ID o al azar, mostrando también su clase real.
-4. Aplicar el preprocesamiento de inferencia (`gestify.preprocess_image`: RGB, 224 × 224, normalización de ImageNet) y ejecutar el modelo.
-5. Mostrar gesto, mensaje, confianza, probabilidades (al menos el top-3) y tiempo de inferencia del modelo.
+## Qué hacer, siguiendo la guía del profesor
 
-## Regla de rechazo
+1. **Instalar todo al inicio** (`requirements/interface.txt`: `gradio`, `gradio_client`, `executorch`…) y reiniciar la sesión una sola vez, porque `executorch` cambia la versión de PyTorch.
+2. **Traer los artefactos** de la ejecución `20261206T172210_329513Z`: `gestify_mobilenetv2.pte` (del repo en `models/`, o de la carpeta de Drive que comparte Mariana) y `test.zip` con las 1.200 imágenes del test.
+3. **Generar `app.py`** adaptando el del profesor a Gestify: solo la pestaña de clasificación, con `ExecuTorchRunner` cargando el `.pte` mediante `Runtime.get().load_program(...)`.
+4. **Lanzar** con `demo.launch(share=True)` y comprobar el enlace `https://xxxx.gradio.live`.
+5. **Probar la API** con `gradio_client` (`Client(app.demo.local_url)` y `client.predict(handle_file(...), api_name="/predict")`) sobre imágenes del test.
+6. **Respaldar** la carpeta de la app en Drive, como la sección 5.3 de la guía, para relanzarla rápido el día de la sustentación.
 
-Según el [contrato de predicción](../contracts/v1/README.md#predicción), se muestra «Gesto no reconocido» cuando la clase predicha es `no_gesture` o cuando la confianza queda por debajo del umbral de `configs/config.json` (0,70, pendiente de validar en Valid). `rejection_reason` distingue los dos casos. Una entrada inválida (archivo que no es imagen) debe dar un mensaje claro.
+## Qué debe mostrar
 
-## Herramienta
+- Entrada: foto subida por el usuario y **selector de imágenes del test** (al azar o por clase/índice), que muestre también la clase real. El nombre de cada archivo del test es su índice original en HaGRID.
+- Salida: gesto, mensaje (`configs/config.json`), probabilidades del top-3 y tiempo de inferencia del `.pte`.
+- `no_gesture` muestra «Gesto no reconocido». El umbral de baja confianza (0,70 en la configuración) no se ha validado: si se usa, mostrarlo como aviso y decirlo en la presentación.
 
-Por definir con el cuaderno actualizado: por ejemplo, widgets de Colab (`ipywidgets`) o Gradio ejecutado dentro de la propia sesión de Colab. En cualquier caso, la inferencia debe funcionar en CPU, para no depender de que haya GPU el día de la sustentación.
+## Preprocesamiento: no copiar el del profesor
 
-## Verificación
+El `app.py` del profesor redimensiona con `PIL.Image.resize` y normaliza con NumPy. Eso no reproduce la transformación con la que se evaluó el modelo (torchvision `Resize((224, 224))` + `ToTensor` + `Normalize` de ImageNet). En una prueba del 6 de diciembre, sobre la misma imagen, los dos tensores difieren en 0,015 de media y hasta 0,38, lo que puede cambiar predicciones dudosas en la demo. Usar exactamente la transformación del cuaderno 02 (o `gestify.preprocess_image` de este repo).
 
-- Probar con un modelo provisional (`python scripts/check_setup.py --make-placeholder`) mientras llega el definitivo.
-- Con el `.pte` real: 20 imágenes de Test al azar, en una sesión nueva de Colab, antes del 10 de diciembre.
-- Grabar un video corto de respaldo de la demo.
+## Verificación antes de la sustentación
+
+- 20 imágenes del test elegidas al azar, en una sesión nueva de Colab, con la predicción esperada según `results/` (GV-15).
+- Probar el enlace público desde otro computador o celular.
+- Grabar un video corto de respaldo (GV-26).

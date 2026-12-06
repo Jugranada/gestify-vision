@@ -1,37 +1,39 @@
 {
   "source": "stored_notebook_outputs",
-  "notebook": "notebooks/01_datos_y_entrenamiento.ipynb",
-  "notebook_sha256": "0251b06542ea5fe94e89d957e7c77596f07ec3818fd4a6a8086b5aa74e479eaf",
-  "training_output_cell": 49,
+  "notebook": "notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb",
+  "notebook_sha256": "3a33de0e476315dbcb43d07a25efb5d8b0a826322d7917b5986d1641a7b3cfb1",
+  "run_id": "20261206T172210_329513Z",
+  "training_output_cell": 54,
   "epochs": 20,
-  "selected_epoch": 16,
+  "selected_epoch": 18,
   "selection_split": "valid",
   "selection_metric": "macro_f1",
-  "duration_minutes_reported": 27.59,
+  "duration_minutes_reported": 33.76,
   "metrics": {
     "train": {
-      "loss": 0.0298,
-      "accuracy": 0.9913,
-      "macro_f1": 0.9913
+      "loss": 0.0255,
+      "accuracy": 0.9917,
+      "macro_f1": 0.9917
     },
     "valid": {
-      "loss": 0.0646,
-      "accuracy": 0.9796,
-      "macro_f1": 0.9796
+      "loss": 0.0605,
+      "accuracy": 0.9812,
+      "macro_f1": 0.9813
     }
   },
+  "valid_macro_f1_exact": 0.9813057358479417,
   "figures": [
     {
       "path": "results/figures/train_valid_loss.png",
-      "notebook_cell": 52
+      "notebook_cell": 58
     },
     {
       "path": "results/figures/train_valid_macro_f1.png",
-      "notebook_cell": 55
+      "notebook_cell": 61
     },
     {
       "path": "results/figures/train_valid_accuracy.png",
-      "notebook_cell": 58
+      "notebook_cell": 64
     }
   ]
 }

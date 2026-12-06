@@ -1,6 +1,11 @@
-# Cuaderno 03 y la interfaz. Combinación probada el 3 de diciembre de 2026 en CPU.
+# Cuaderno 02 (exportación y benchmark). Versiones registradas en la ejecución del 6 de diciembre de 2026.
 # executorch 1.6.0 exige torch==2.15.0: en Colab, instalar y reiniciar la sesión.
 torch==2.15.0
-torchvision==0.29.2
+torchvision
 executorch==1.6.0
+scikit-learn
+pandas
+matplotlib
+pillow
 psutil
+tqdm

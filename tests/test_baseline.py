@@ -16,7 +16,7 @@ class BaselineTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.config = load_config(ROOT / "configs/config.json")
-        cls.notebook_bytes = (ROOT / "notebooks/01_datos_y_entrenamiento.ipynb").read_bytes()
+        cls.notebook_bytes = (ROOT / "notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb").read_bytes()
         cls.notebook = json.loads(cls.notebook_bytes)
         cls.baseline = json.loads((ROOT / "results/metrics/validation_baseline.json").read_text())
         cls.constants = {}

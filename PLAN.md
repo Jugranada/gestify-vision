@@ -8,40 +8,37 @@ flowchart TD
   B --> C["Métricas en Test"]
   B --> D["ExecuTorch Float32"]
   D --> E["Benchmark CPU"]
-  D --> F["Interfaz de predicción en Colab"]
+  D --> F["Interfaz Gradio en Colab (share=True)"]
 ```
 
-La [configuración](configs/config.json), [los contratos](contracts/v1/README.md) y el código compartido de [`src/gestify`](src/gestify/) definen el intercambio entre frentes:
+El entrenamiento, la evaluación en test, la exportación y el benchmark ya están hechos (cuadernos [01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) y [02](notebooks/02_Gestify_ExecuTorch.ipynb), ejecución `20261206T172210_329513Z`). Falta:
 
-- **Datos y evaluación** genera el manifiesto con [`scripts/prepare_dataset.py`](scripts/prepare_dataset.py) y evalúa en Test el checkpoint que entrega el frente de entrenamiento.
-- **Entrenamiento** recupera o regenera el `.pth` de la época seleccionada en Valid y lo sube a `models/` con su SHA-256.
-- **Exportación** puede probar el entorno con un modelo provisional (`python scripts/check_setup.py --make-placeholder`) mientras llega el definitivo.
-- **Interfaz** puede preparar la interfaz con el contrato de predicción y el modelo provisional, e integrar el `.pte` definitivo después de la prueba de paridad.
-
-Mantener separados el entorno del entrenamiento y el de exportación: `executorch` 1.6.0 exige `torch` 2.15.0. Las versiones comprobadas están en [requirements](requirements/).
+- **Interfaz (Thomas):** adaptar el `app.py` de la guía «Parte 2» del profesor a Gestify, ejecutarlo en Colab con enlace público y probarlo con `gradio_client` ([docs/INTERFAZ.md](docs/INTERFAZ.md)).
+- **Repositorio (Juan Esteban):** subir `.pth`, `.pte`, reportes originales y cerrar el README.
+- **Presentación (Julian, con todos):** diseño e integración; cada quien prepara sus diapositivas ([docs/PRESENTACION.md](docs/PRESENTACION.md)).
+- **Cierre del 02 (Mariana):** un solo análisis del benchmark y compartir la ejecución con el grupo.
 
 ## Cronograma
 
 | Fecha de diciembre de 2026 | Hitos y salidas |
 |---|---|
 | **3 y 4** | Línea base verificada y revisión de avance con el profesor. |
-| **6** | Repositorios unificados. Revisión del cuaderno de Colab actualizado y asignación de frentes. |
-| **7** | Checkpoint en `models/` con SHA-256. Manifiesto generado. Entorno ExecuTorch e interfaz en paralelo con modelo provisional. |
-| **8** | Reporte de Test. `.pte` definitivo con paridad. Interfaz con el modelo real. |
-| **9** | Benchmark de tamaño, RAM y latencia. README con resultados. Diapositivas por frente. |
-| **10** | Integración final, verificación de artefactos y ensayo con muestras de Test elegidas al azar. |
-| **11** | Entrega y sustentación del grupo. |
+| **6** | Cuadernos 01 y 02 completos (Mariana). Repositorios unificados. Reparto aprobado. |
+| **Lun 7** | Mariana comparte la ejecución (GV-21) y unifica el análisis del 02 (GV-20). Juan Esteban sube los artefactos (GV-19). Thomas tiene una primera versión de la interfaz con el `.pte` (GV-13). Julian arma la estructura de la presentación (GV-22) y la tabla comparativa (GV-08). |
+| **Mar 8** | Interfaz con selector de imágenes del test y prueba con `gradio_client` (GV-06, GV-14). Borradores de diapositivas. |
+| **Mié 9** | Diapositivas listas (GV-23, GV-24, GV-25). README final (GV-19). Ensayo de la demo con 20 imágenes del test al azar (GV-15). |
+| **Jue 10** | Presentación integrada y revisada. Ensayo general (GV-17). Video de respaldo de la demo (GV-26). |
+| **Vie 11** | Entrega y sustentación del grupo. |
 
 ## Dependencias y riesgos
 
-| Riesgo observado o previsto | Paso de resolución | Frente |
+| Riesgo | Paso de resolución | Responsable |
 |---|---|---|
-| El `.pth` figura guardado en la sesión de Colab y su copia utilizable falta verificar | Recuperar, calcular SHA-256 y probar carga. Si no es recuperable, reentrenar con la revisión fijada del dataset y documentarlo. | Entrenamiento |
-| La corrida original no fijó la revisión del dataset | La revisión fijada (`70afa88…`) es la versión actual del dataset, sin cambios desde mayo de 2023, así que coincide con la que usó la corrida; confirmar con el manifiesto. | Datos y evaluación |
-| HaGRID sin ID por participante | Declarar el alcance por imagen y evitar generalizaciones por sujeto. | Datos y evaluación |
-| Errores al cerrar workers del DataLoader en Colab | Son avisos al cerrar procesos; si molestan, usar `num_workers=0` o `persistent_workers=True`. | Entrenamiento |
-| Compatibilidad de exportación | Usar las versiones de `requirements/export.txt` en una sesión aparte y registrar paridad. | Exportación |
-| En FP32 el `.pte` apenas reduce el tamaño (prueba del 3 de diciembre: 9,20 → 8,93 MB) | Exportar también una versión INT8 opcional para mostrar la reducción de memoria. | Exportación |
-| Sesión de Colab desconectada o sin GPU durante la sustentación | La interfaz debe correr en CPU con el `.pte`; verificarla el 10 de diciembre y grabar un video de respaldo. | Interfaz |
+| Los artefactos de la ejecución solo están en el Drive de Mariana | Compartir el ZIP o la carpeta con el grupo el 7 de diciembre y subir `.pth` y `.pte` al repo | Mariana y Juan Esteban |
+| La interfaz preprocesa distinto que la evaluación (el `app.py` del profe usa `PIL.resize` + NumPy) | Usar exactamente la transformación de evaluación (`Resize((224, 224))` de torchvision + `ToTensor` + `Normalize`), como el cuaderno 02 | Thomas |
+| Sesión de Colab desconectada o enlace de Gradio caído durante la sustentación | Llegar con la sesión abierta, probarla antes de entrar y tener el video de respaldo | Thomas |
+| `executorch` 1.6.0 cambia la versión de PyTorch en Colab | Instalar todo al inicio y reiniciar la sesión una sola vez, como indica la guía del profe | Thomas |
+| Cifras distintas del benchmark en la presentación (promedios frente a medianas) | Usar solo las medianas de la tabla 16.1 del cuaderno 02 | Mariana y Julian |
+| HaGRID sin ID por participante | Declarar el alcance por imagen en la diapositiva del dataset | Julian |
 
 Las dependencias operativas, esfuerzo y estados están en [TASKS](TASKS.md). La revisión por PR y los traspasos están en [INTEGRACION_EQUIPO](docs/INTEGRACION_EQUIPO.md).

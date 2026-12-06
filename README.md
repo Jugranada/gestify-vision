@@ -2,7 +2,7 @@
 
 Reconocimiento de gestos estáticos de la mano con visión por computador, para que una persona pueda hacer solicitudes simples sin tocar un teclado, un mouse o una pantalla.
 
-Proyecto final de **Procesamiento Digital de Imágenes**, Universidad Nacional de Colombia, sede Manizales. Tarea: **clasificación multiclase de imágenes** (11 gestos + `no_gesture`) · PyTorch → ExecuTorch → interfaz de predicción en Google Colab. Entrega y sustentación: **viernes 11 de diciembre de 2026**.
+Proyecto final de **Procesamiento Digital de Imágenes**, Universidad Nacional de Colombia, sede Manizales. Tarea: **clasificación multiclase de imágenes** (11 gestos + `no_gesture`) · PyTorch → ExecuTorch → interfaz Gradio en Google Colab. Entrega y sustentación: **viernes 11 de diciembre de 2026**.
 
 ![Diagrama del proyecto](docs/diagrama_proyecto.png)
 
@@ -21,15 +21,13 @@ En algunos entornos de salud, los dispositivos de entrada tradicionales son una 
 | `call` | Necesito asistencia | `four` | Necesito descansar |
 | `fist` | Cancelar | `no_gesture` | Gesto no reconocido |
 
-Si la clase es `no_gesture` o la confianza queda bajo el umbral de [la configuración](configs/config.json), la interfaz muestra «Gesto no reconocido» ([contrato de predicción](contracts/v1/README.md#predicción)).
-
 ## Datos
 
 [HaGRID Classification 512p (cj-mills)](https://huggingface.co/datasets/cj-mills/hagrid-classification-512p-no-gesture-150k): 153.735 imágenes, 19 clases, licencia CC BY-SA 4.0. Es una versión para clasificación de HaGRID (Kapitanov, Makhlyarchuk y Kvanchiani). Detalle en [docs/DATASET.md](docs/DATASET.md).
 
-- Se usan 12 clases y **1.000 imágenes por clase**, elegidas al azar con semilla 42, de la revisión fijada `70afa88…` del dataset.
-- División estratificada **70 / 20 / 10**: 8.400 train · 2.400 valid · 1.200 test (100 por clase).
-- Se descartan duplicados exactos por hash SHA-256 (no se encontró ninguno).
+- 12 clases y **1.000 imágenes por clase**, elegidas al azar con semilla 42.
+- División estratificada **70 / 20 / 10**: 8.400 train · 2.400 valid · 1.200 test (100 por clase), sin duplicados exactos.
+- Manifiesto con SHA-256 de cada imagen en la ejecución definitiva.
 - Limitación: el dataset no trae el identificador de la persona, así que una misma persona puede aparecer en train y en test.
 
 ## Modelo
@@ -48,58 +46,50 @@ Justificación ampliada en [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md).
 
 ## Resultados
 
-| Conjunto / formato | Macro F1 | Accuracy | Tamaño | Latencia (CPU, batch 1) |
-| --- | --- | --- | --- | --- |
-| Validación (época 16 de 20) | 0,9796 | 0,9796 | — | — |
-| Test, PyTorch | pendiente (GV-05) | pendiente (GV-05) | pendiente (GV-12) | pendiente (GV-12) |
-| Test, ExecuTorch FP32 | pendiente (GV-11) | pendiente (GV-11) | pendiente (GV-12) | pendiente (GV-12) |
-| Test, ExecuTorch INT8 (opcional) | pendiente (GV-11) | pendiente (GV-11) | pendiente (GV-12) | pendiente (GV-12) |
+Ejecución definitiva `20261206T172210_329513Z` (cuadernos [01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) y [02](notebooks/02_Gestify_ExecuTorch.ipynb)).
 
-Curvas de entrenamiento: [pérdida](results/figures/train_valid_loss.png), [Macro F1](results/figures/train_valid_macro_f1.png) y [accuracy](results/figures/train_valid_accuracy.png), extraídas de la sección 8 del [cuaderno 01](notebooks/01_datos_y_entrenamiento.ipynb). La pérdida de validación llega a su mínimo (0,0646) en la época 16; después sube levemente mientras la de train sigue bajando. Valores en [results/metrics/validation_baseline.json](results/metrics/validation_baseline.json).
+| Conjunto | Macro F1 | Accuracy | Pérdida |
+| --- | --- | --- | --- |
+| Validación (mejor época, 18 de 20) | 0,9813 | 0,9812 | 0,0605 |
+| Test, PyTorch FP32 (1.200 imágenes) | 0,9743 | 0,9742 | 0,0907 |
+| Test, ExecuTorch FP32 | 0,9743 | 0,9742 | — |
 
-Demo: interfaz de predicción en Google Colab (pendiente, [docs/INTERFAZ.md](docs/INTERFAZ.md)).
+| ExecuTorch frente a PyTorch (CPU, 1 núcleo, batch 1, mediana de 3 procesos) | PyTorch | ExecuTorch | Reducción |
+| --- | --- | --- | --- |
+| Latencia mediana | 27,79 ms | 7,80 ms | 71,9 % (3,56×) |
+| RAM incremental del modelo | 48,25 MiB | 17,08 MiB | 64,6 % |
+| RAM pico del proceso | 923,85 MiB | 892,29 MiB | 3,4 % |
+| Tamaño en disco | 8,78 MiB | 8,52 MiB | 3,0 % |
+
+Las predicciones de ExecuTorch coinciden con las de PyTorch en el 100 % del test. Curvas, matriz de confusión, ejemplos y gráficas del benchmark en [results/](results/README.md); protocolos en [docs/EVALUACION.md](docs/EVALUACION.md) y [docs/EXPORTACION.md](docs/EXPORTACION.md).
+
+Demo: interfaz de Gradio en Colab con enlace público, siguiendo la guía corregida del profesor (pendiente, [docs/INTERFAZ.md](docs/INTERFAZ.md)).
 
 ## Estructura
 
 ```
 gestify-vision/
 ├── notebooks/
-│   ├── 01_datos_y_entrenamiento.ipynb    # datos, entrenamiento y curvas (línea base)
-│   ├── 02_evaluacion_test.ipynb          # c) evaluación en test (plantilla)
-│   └── 03_exportacion_executorch.ipynb   # d) ExecuTorch y benchmark (plantilla)
-├── configs/config.json   # fuente única: clases, mensajes, preprocesamiento, revisión del dataset, umbral
-├── contracts/v1/         # esquemas JSON de lo que se intercambia entre frentes
+│   ├── 01_Gestify_Entrenamiento_Evaluacion.ipynb   # datos, entrenamiento, curvas, test y respaldo en Drive
+│   └── 02_Gestify_ExecuTorch.ipynb                 # exportación FP32, paridad y benchmark
+├── configs/config.json   # fuente única: clases, mensajes, preprocesamiento, revisión del dataset
+├── contracts/v1/         # esquemas JSON de lo que se intercambia
 ├── src/gestify/          # código compartido: configuración, dataset, transformaciones, modelo, métricas
-├── scripts/
-│   ├── prepare_dataset.py   # regenera exactamente la división del cuaderno 01 y el manifiesto
-│   └── check_setup.py       # verifica el entorno; crea un modelo de prueba para desarrollar
-├── data/                 # instrucciones de datos y manifiesto de muestras
-├── models/               # .pth entrenado y .pte exportados (versionados)
-├── results/              # figuras, métricas, predicciones y benchmark
+├── scripts/              # prepare_dataset.py (regenera la división) y check_setup.py
+├── data/                 # instrucciones de datos y manifiesto
+├── models/               # .pth y .pte de la ejecución definitiva
+├── results/              # figuras y métricas de la ejecución definitiva
 ├── tests/                # pruebas ligeras (corren en GitHub Actions)
-├── docs/                 # rúbrica, trazabilidad, protocolos, interfaz y presentación
+├── docs/                 # rúbrica, trazabilidad, evaluación, exportación, interfaz y presentación
 ├── SPEC.md · PLAN.md     # especificación y plan con cronograma y riesgos
-└── TASKS.md              # tareas GV-01 a GV-18, dependencias, criterios y estado
+└── TASKS.md              # tareas, responsables y estado
 ```
-
-`configs/config.json` es la única fuente del orden de las clases y del preprocesamiento; `src/gestify` la lee, y la evaluación, la exportación y la interfaz la importan de ahí para dar el mismo resultado.
 
 ## Cómo reproducir
 
-El entrenamiento corre en Google Colab con GPU T4 (unos 28 minutos).
-
-```bash
-git clone https://github.com/Jugranada/gestify-vision.git
-cd gestify-vision
-pip install -r requirements/training.txt
-python scripts/check_setup.py --no-pretrained   # verifica el entorno
-python scripts/prepare_dataset.py               # descarga HaGRID (~3,8 GB), crea gestify_dataset/ y el manifiesto
-```
-
-1. **Entrenamiento:** [cuaderno 01](notebooks/01_datos_y_entrenamiento.ipynb) → `models/gestify_mobilenetv2.pth`.
-2. **Evaluación en test:** [cuaderno 02](notebooks/02_evaluacion_test.ipynb) → `results/metrics/test_report.json`, predicciones y matriz de confusión.
-3. **Exportación:** [cuaderno 03](notebooks/03_exportacion_executorch.ipynb) → `models/*.pte` y `results/metrics/benchmark.json`. Usa `requirements/export.txt` (`executorch` 1.6.0 con `torch` 2.15.0): en Colab hay que reiniciar la sesión después de instalarlo.
-4. **Interfaz de predicción:** en Google Colab ([docs/INTERFAZ.md](docs/INTERFAZ.md)).
+1. **Entrenamiento y evaluación** — [cuaderno 01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) en Colab con GPU (unos 34 minutos). Guarda la ejecución en `MyDrive/GestifyVision/runs/<RUN_ID>/` con pesos, configuración, historial, manifiesto, `test.zip` y reportes, y actualiza `latest_run.txt`.
+2. **Exportación y benchmark** — [cuaderno 02](notebooks/02_Gestify_ExecuTorch.ipynb) en una sesión aparte de Colab con CPU. Recupera la ejecución de Drive (o del ZIP), verifica los SHA-256 del test, exporta el `.pte`, compara con PyTorch y mide latencia y RAM. Instala `executorch` 1.6.0 (exige `torch` 2.15.0), así que hay que reiniciar la sesión tras la instalación.
+3. **Interfaz** — app de Gradio en Colab con el `.pte` ([docs/INTERFAZ.md](docs/INTERFAZ.md), `requirements/interface.txt`).
 
 Pruebas ligeras (no necesitan PyTorch):
 
@@ -110,17 +100,17 @@ python -m unittest discover -s tests -v
 
 ## Equipo
 
-| Integrante | Frente |
+| Integrante | Trabajo |
 | --- | --- |
-| Juan Esteban Granada Cardona | Por definir |
-| Julian David Morales Pineda | Por definir |
-| Mariana Zuluaga Yepes | Por definir |
-| Thomas Piedrahita Jaramillo | Por definir |
+| Mariana Zuluaga Yepes | Cuadernos 01 y 02: datos, entrenamiento, evaluación en test, exportación con ExecuTorch y benchmark; diapositiva 7 y revisión técnica |
+| Thomas Piedrahita Jaramillo | Interfaz de Gradio en Colab, demo en vivo y video de respaldo |
+| Julian David Morales Pineda | Presentación (diseño e integración), justificación de arquitectura con tabla comparativa, diapositivas 1 a 4 |
+| Juan Esteban Granada Cardona | Repositorio, artefactos y README; diapositivas 5, 6 y 8 |
 
-Los cuatro frentes (datos y evaluación, entrenamiento, exportación, interfaz), sus tareas y el esfuerzo estimado están en [TASKS.md](TASKS.md). Forma de trabajo y traspasos: [docs/INTEGRACION_EQUIPO.md](docs/INTEGRACION_EQUIPO.md).
+Tareas, fechas y estado en [TASKS.md](TASKS.md); forma de trabajo en [docs/INTEGRACION_EQUIPO.md](docs/INTEGRACION_EQUIPO.md).
 
 ## Créditos
 
 Datos: HaGRID — Alexander Kapitanov, Andrey Makhlyarchuk y Karina Kvanchiani ([hukenovs/hagrid](https://github.com/hukenovs/hagrid)); versión de clasificación publicada por `cj-mills` en Hugging Face. Licencia CC BY-SA 4.0.
 
-La organización por especificación, plan, tareas y contratos se inspiró en [Proyecto_PLN](https://github.com/sillHD/Proyecto_PLN/tree/main).
+Metodología de exportación y despliegue basada en los cuadernos «Clase 12 – ExecuTorch» y «Parte 2 · Despliegue con Gradio» del profesor Lucas Iturriago. La organización por especificación, plan, tareas y contratos se inspiró en [Proyecto_PLN](https://github.com/sillHD/Proyecto_PLN/tree/main).

@@ -59,6 +59,5 @@ DATA_DIR = ROOT / "gestify_dataset"          # train/ valid/ test/ <clase>/<indi
 MANIFEST_PATH = ROOT / "data" / "manifests" / "hagrid.json"
 MODEL_DIR = ROOT / "models"
 MODEL_PATH = ROOT / CONFIG["model"]["checkpoint_path"]
-PTE_PATH = ROOT / CONFIG["export"]["path"]                    # FP32 + XNNPACK (contrato v1)
-PTE_INT8_PATH = MODEL_DIR / "gestify_mobilenetv2_int8.pte"    # opcional, para mostrar la reducción de memoria
+PTE_PATH = ROOT / CONFIG["export"]["path"]    # FP32 + XNNPACK, como en la Clase 12
 RESULTS_DIR = ROOT / "results"

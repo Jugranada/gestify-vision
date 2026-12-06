@@ -1,27 +1,34 @@
 # Exportación y benchmarking
 
-**Estado**. El `.pte`, la paridad y las mediciones están pendientes. GV-10 permite un ensayo de desarrollo con un modelo provisional identificado como tal.
+**Estado:** completada por Mariana en el [cuaderno 02](../notebooks/02_Gestify_ExecuTorch.ipynb), siguiendo la Clase 12 del profesor (FP32, sin cuantizar).
 
-Conservar el entrenamiento en su entorno. En un entorno CPU separado, comprobar la compatibilidad de Python, PyTorch, torchvision y ExecuTorch, reconstruir MobileNetV2 con 12 salidas, cargar el checkpoint y activar modo evaluación. Exportar una entrada Float32 `[1, 3, 224, 224]` mediante `torch.export`, representación Edge y delegación XNNPACK. La salida del artefacto debe ser `[1, 12]` logits. Cargar el `.pte` con ExecuTorch Runtime y verificar clase, diferencias de logits y backend empleado.
+## Exportación
 
-Comparar los dos runtimes con el mismo CPU, entradas preprocesadas, batch 1 y hilos documentados. Separar carga e inferencia, incluir calentamiento y repeticiones, y medir el pico de RAM de procesos independientes con el mismo procedimiento. Registrar tamaño de archivo por separado. Excluir red, interfaz y lectura de imágenes de la latencia del modelo.
+El cuaderno recupera la ejecución `20261206T172210_329513Z` desde Drive, comprueba el SHA-256 de las 1.200 imágenes de test contra el manifiesto, reconstruye MobileNetV2 con 12 salidas y carga el `.pth` en CPU. Luego sigue la cadena de la Clase 12: `torch.export` → `to_edge_transform_and_lower` con `XnnpackPartitioner` → `.to_executorch()` → `gestify_mobilenetv2.pte` (8.931.632 bytes). Versiones: Python 3.13.16, `torch` 2.15.0, `executorch` 1.6.0.
 
-Calcular reducción porcentual como `(original - exportado) / original × 100` cuando el valor original sea distinto de cero. El speedup es `latencia PyTorch / latencia ExecuTorch`. Registrar medias, medianas, desviación estándar y cualquier variación desfavorable. [Contrato de benchmarking](../contracts/v1/README.md#benchmarking)
+## Equivalencia
 
-## Prueba de desarrollo (3 de diciembre)
+| Comprobación | Resultado |
+|---|---|
+| Una imagen: diferencia máxima de logits | 9,5e-6 (misma clase) |
+| 1.200 imágenes de test: coincidencia de clase | 100 % |
+| Diferencia máxima de logits en test | 4,2e-5 |
+| Accuracy / Macro F1, PyTorch FP32 | 0,97417 / 0,97427 |
+| Accuracy / Macro F1, ExecuTorch FP32 | 0,97417 / 0,97427 |
 
-Con un modelo provisional de la misma arquitectura (MobileNetV2, 12 salidas, pesos de prueba), en un entorno CPU de 2 núcleos separado del entrenamiento, se comprobó la cadena completa: `torch.export` → `to_edge_transform_and_lower` con `XnnpackPartitioner` → `.pte` → `executorch.runtime`. La salida fue `[1, 12]` y la diferencia máxima de logits frente a PyTorch, 2,4e-7, con la misma clase predicha.
+## Benchmark
 
-| Formato | Tamaño | Latencia mediana (batch 1, 30 repeticiones) |
-|---|---|---|
-| PyTorch `.pth` | 9,20 MB | 13,7 ms |
-| ExecuTorch `.pte` FP32 + XNNPACK | 8,93 MB | 3,4 ms |
-| ExecuTorch `.pte` INT8 + XNNPACK | 2,49 MB | 2,8 ms |
+Cada modelo corre en un proceso independiente, restringido a un núcleo y un hilo, con la misma entrada FP32 de batch 1, 30 calentamientos y 100 mediciones. Se repite 3 veces alternando el orden y se reporta la mediana de las tres. La RAM se mide como RSS del proceso: pico, y también el incremento sobre una línea base común (sin contar librerías). No incluye lectura de imágenes, preprocesamiento ni interfaz.
 
-Versiones: `torch` 2.15.0, `torchvision` 0.29.2, `executorch` 1.6.0 (ver [requirements/export.txt](../requirements/export.txt)). `executorch` 1.6.0 exige exactamente `torch==2.15.0`: en Colab hay que instalarlo y reiniciar la sesión antes de exportar. Son evidencia de desarrollo; la tabla definitiva se mide con el checkpoint real (GV-11 y GV-12).
+| Indicador | PyTorch | ExecuTorch | Reducción |
+|---|---|---|---|
+| Latencia mediana | 27,79 ms | 7,80 ms | 71,9 % (3,56× más rápido) |
+| RAM incremental | 48,25 MiB | 17,08 MiB | 64,6 % |
+| RAM pico del proceso | 923,85 MiB | 892,29 MiB | 3,4 % |
+| Tamaño en disco | 8,78 MiB | 8,52 MiB | 3,0 % |
 
-## Versión INT8 (opcional)
+Reducción = (original − exportado) / original × 100. El tamaño casi no baja porque los pesos siguen en FP32; la ganancia de memoria está en la RAM que usa el modelo al ejecutarse. Los resultados valen para el CPU de Colab usado y pueden variar en otros equipos.
 
-En FP32 el archivo apenas baja un 3 %, así que la reducción de memoria que pide el punto 7 de la presentación se ve mejor con una cuantización INT8 posterior al entrenamiento (`XNNPACKQuantizer` + `prepare_pt2e`/`convert_pt2e`), calibrada con imágenes de **Valid**. El contrato v1 fija el `.pte` principal en FP32 (`models/gestify_mobilenetv2.pte`); la versión INT8 se guarda aparte (`models/gestify_mobilenetv2_int8.pte`) y se reporta en un segundo archivo con el mismo esquema de benchmark, junto con su Macro F1 en Test para mostrar que no pierde exactitud.
+**Para la presentación, usar solo estas medianas.** El cuaderno tiene un primer análisis con promedios (3,64×, 72,5 %, 65,0 %); está bien calculado, pero mezclar las dos versiones confunde (GV-20).
 
-Archivos previstos: `results/metrics/benchmark.json` (FP32) y, si se hace, `results/metrics/benchmark_int8.json`. Las llamadas verificadas están en el [cuaderno 03](../notebooks/03_exportacion_executorch.ipynb).
+Archivos: [paridad](../results/metrics/executorch_parity.json), [corridas](../results/metrics/benchmark_runs.csv), [resumen](../results/metrics/benchmark_summary.csv) y gráficas de [tamaño](../results/figures/benchmark_tamano.png), [latencia](../results/figures/benchmark_latencia.png), [RSS pico](../results/figures/benchmark_rss_pico.png) y [RSS incremental](../results/figures/benchmark_rss_incremental.png). El `.pte`, el script `benchmark.py` y los CSV originales están en la ejecución de Drive y se suben con GV-19.

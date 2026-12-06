@@ -6,13 +6,13 @@
     </marker>
   </defs>
   <text x="24" y="30" font-size="16" font-weight="700" fill="#1f2328">Gestify Vision: de una foto de la mano a un mensaje</text>
-  <text x="24" y="50" font-size="12" fill="#57606a">Clasificación de 11 gestos + no_gesture · MobileNetV2 · PyTorch → ExecuTorch → interfaz en Google Colab</text>
+  <text x="24" y="50" font-size="12" fill="#57606a">Clasificación de 11 gestos + no_gesture · MobileNetV2 · PyTorch → ExecuTorch → interfaz Gradio en Google Colab</text>
 
   <!-- leyenda -->
   <line x1="24" y1="72" x2="52" y2="72" stroke="#2da44e" stroke-width="2"/>
-  <text x="60" y="76" font-size="11.5" fill="#57606a">Hecho (cuaderno 01)</text>
-  <line x1="200" y1="72" x2="228" y2="72" stroke="#8a8f98" stroke-width="1.25" stroke-dasharray="5 4"/>
-  <text x="236" y="76" font-size="11.5" fill="#57606a">Pendiente (responsables en TASKS.md)</text>
+  <text x="60" y="76" font-size="11.5" fill="#57606a">Hecho (cuadernos 01 y 02, Mariana)</text>
+  <line x1="268" y1="72" x2="296" y2="72" stroke="#8a8f98" stroke-width="1.25" stroke-dasharray="5 4"/>
+  <text x="304" y="76" font-size="11.5" fill="#57606a">Pendiente, con su responsable</text>
 
   <!-- conectores -->
   <g fill="none" stroke="#8a8f98" stroke-width="1.25">
@@ -47,27 +47,27 @@
   <g>
     <rect x="576" y="104" width="160" height="72" rx="8" fill="#2da44e" fill-opacity="0.12" stroke="#2da44e" stroke-width="1.5"/>
     <text x="656" y="128" text-anchor="middle" font-weight="700" fill="#1f2328">Mejor modelo .pth</text>
-    <text x="656" y="144" text-anchor="middle" font-size="11.5" fill="#57606a">época 16</text>
-    <text x="656" y="160" text-anchor="middle" font-size="11.5" fill="#57606a">Macro F1 valid 0,9796</text>
+    <text x="656" y="144" text-anchor="middle" font-size="11.5" fill="#57606a">época 18</text>
+    <text x="656" y="160" text-anchor="middle" font-size="11.5" fill="#57606a">Macro F1 valid 0,9813</text>
   </g>
 
   <!-- fila pendiente -->
   <g>
-    <rect x="24" y="248" width="160" height="72" rx="8" fill="none" stroke="#8a8f98" stroke-width="1.25" stroke-dasharray="5 4"/>
+    <rect x="24" y="248" width="160" height="72" rx="8" fill="#2da44e" fill-opacity="0.12" stroke="#2da44e" stroke-width="1.5"/>
     <text x="104" y="272" text-anchor="middle" font-weight="700" fill="#1f2328">Evaluación en test</text>
-    <text x="104" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">c) reporte en test</text>
+    <text x="104" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">c) Macro F1 0,9743</text>
     <text x="104" y="304" text-anchor="middle" font-size="11.5" fill="#57606a">1.200 imágenes</text>
   </g>
   <g>
-    <rect x="208" y="248" width="160" height="72" rx="8" fill="none" stroke="#8a8f98" stroke-width="1.25" stroke-dasharray="5 4"/>
+    <rect x="208" y="248" width="160" height="72" rx="8" fill="#2da44e" fill-opacity="0.12" stroke="#2da44e" stroke-width="1.5"/>
     <text x="288" y="272" text-anchor="middle" font-weight="700" fill="#1f2328">ExecuTorch .pte</text>
-    <text x="288" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">d) FP32 (+ INT8 opcional)</text>
-    <text x="288" y="304" text-anchor="middle" font-size="11.5" fill="#57606a">backend XNNPACK</text>
+    <text x="288" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">d) FP32 + XNNPACK</text>
+    <text x="288" y="304" text-anchor="middle" font-size="11.5" fill="#57606a">3,56× más rápido en CPU</text>
   </g>
   <g>
     <rect x="392" y="248" width="160" height="72" rx="8" fill="none" stroke="#8a8f98" stroke-width="1.25" stroke-dasharray="5 4"/>
     <text x="472" y="272" text-anchor="middle" font-weight="700" fill="#1f2328">Interfaz en Colab</text>
-    <text x="472" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">e) predicción en vivo</text>
+    <text x="472" y="288" text-anchor="middle" font-size="11.5" fill="#57606a">e) Gradio · Thomas</text>
     <text x="472" y="304" text-anchor="middle" font-size="11.5" fill="#57606a">foto o imagen del test</text>
   </g>
   <g>
@@ -77,5 +77,5 @@
     <text x="656" y="304" text-anchor="middle" font-size="11.5" fill="#57606a">top-3 con probabilidad</text>
   </g>
 
-  <text x="24" y="342" font-size="11.5" fill="#57606a">f) Repositorio reproducible y g) Presentación: todo el equipo · Tareas y responsables en TASKS.md</text>
+  <text x="24" y="342" font-size="11.5" fill="#57606a">f) Repositorio: Juan Esteban · g) Presentación: Julian integra; cada uno prepara sus diapositivas</text>
 </svg>

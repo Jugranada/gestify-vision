@@ -113,7 +113,7 @@
     "fine_tuning": "full",
     "selection_split": "valid",
     "selection_metric": "macro_f1",
-    "selected_epoch": 16,
+    "selected_epoch": 18,
     "checkpoint_path": "models/gestify_mobilenetv2.pth",
     "checkpoint_sha256": null
   },

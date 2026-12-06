@@ -1,4 +1,4 @@
-"""Regenera la división train/valid/test exactamente como el cuaderno 01 (celdas 10, 12 y 14)
+"""Regenera la división train/valid/test exactamente como el cuaderno 01 (apartados 2.1 a 2.3)
 y escribe el manifiesto `data/manifests/hagrid.json` (contrato `contracts/v1/dataset.schema.json`).
 
 Uso (Colab o local, desde la raíz del repo):
@@ -30,7 +30,7 @@ from gestify.config import (  # noqa: E402
 
 
 def select_indices(labels, original_classes, images_per_class=IMAGES_PER_CLASS, seed=SEED):
-    """Celda 12: 1.000 índices por clase, sin reemplazo, en el orden de CLASS_NAMES."""
+    """Apartado 2.2: 1.000 índices por clase, sin reemplazo, en el orden de CLASS_NAMES."""
     rng = np.random.default_rng(seed)
     selected = {}
     for class_name in CLASS_NAMES:
@@ -50,7 +50,7 @@ def _relative(path: Path) -> str:
 
 def save_splits(dataset_full, selected, out_dir=DATA_DIR, splits=("train", "valid", "test"),
                 images_per_class=IMAGES_PER_CLASS):
-    """Celda 14: divide 70/20/10 por clase, descarta duplicados exactos y guarda JPG calidad 95.
+    """Apartado 2.3: divide 70/20/10 por clase, descarta duplicados exactos y guarda JPG calidad 95.
 
     Devuelve (imágenes guardadas por split, filas del manifiesto).
     """

@@ -1,2 +1,2 @@
-notebooks/01_datos_y_entrenamiento.ipynb -text
+notebooks/*.ipynb -text
 *.png binary

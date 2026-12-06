@@ -1,4 +1,4 @@
-"""Transformaciones y Dataset de Gestify Vision (copiados del cuaderno 01, celdas 21 y 23)."""
+"""Transformaciones y Dataset de Gestify Vision (copiados del cuaderno 01, apartados 3.1 y 3.2)."""
 from pathlib import Path
 
 import torch

@@ -14,7 +14,7 @@ Resolver un problema real mediante visión por computador con una tarea de clasi
 | R-B | Justificación de la arquitectura, la función de pérdida y la métrica escogidas. |
 | R-C | Reporte de rendimiento en datos de evaluación. |
 | R-D | Modelo exportado con ExecuTorch. |
-| R-E | Demostración interactiva de predicciones. El enunciado pide un Hugging Face Space; el grupo la hará en una interfaz en Google Colab. |
+| R-E | Demostración interactiva de predicciones. El enunciado pide un Hugging Face Space; como publicar un Space de Gradio gratuito ahora exige suscripción PRO (error 402), la guía corregida del profesor lo reemplaza por el mismo `app.py` de Gradio ejecutado en Colab con enlace público (`share=True`). |
 | R-F | Repositorio GitHub reproducible con README. |
 | R-G | Presentación final. |
 

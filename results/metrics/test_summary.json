@@ -1,0 +1,58 @@
+{
+  "source": "stored_notebook_outputs",
+  "notebook": "notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb",
+  "notebook_cells": [
+    74,
+    77,
+    80,
+    83
+  ],
+  "run_id": "20261206T172210_329513Z",
+  "split": "test",
+  "n_test": 1200,
+  "correct": 1169,
+  "test_loss": 0.0907,
+  "accuracy": 0.9741666666666666,
+  "balanced_accuracy": 0.9742,
+  "macro_f1": 0.9742697408487011,
+  "best_epoch": 18,
+  "best_valid_macro_f1": 0.9813057358479417,
+  "top_confusions": [
+    {
+      "real": "peace",
+      "predicho": "three",
+      "n": 5
+    },
+    {
+      "real": "three",
+      "predicho": "four",
+      "n": 4
+    },
+    {
+      "real": "four",
+      "predicho": "three",
+      "n": 4
+    },
+    {
+      "real": "call",
+      "predicho": "like",
+      "n": 4
+    },
+    {
+      "real": "mute",
+      "predicho": "like",
+      "n": 2
+    },
+    {
+      "real": "fist",
+      "predicho": "no_gesture",
+      "n": 2
+    }
+  ],
+  "no_gesture": {
+    "correctos": 100,
+    "total": 100,
+    "gestos_validos_como_no_gesture": 4
+  },
+  "note": "accuracy, macro_f1 y best_valid_macro_f1 con todos sus decimales salen de la celda 14.1 del cuaderno 02, que relee test_summary.json de la ejecución; el resto, de las salidas redondeadas del cuaderno 01."
+}

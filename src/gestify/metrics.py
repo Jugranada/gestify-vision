@@ -1,4 +1,4 @@
-"""Métricas de Gestify Vision (cuaderno 01, celda 40)."""
+"""Métricas de Gestify Vision (cuaderno 01, apartado 6)."""
 from sklearn.metrics import accuracy_score, f1_score, precision_score, recall_score
 
 from .config import NUM_CLASSES

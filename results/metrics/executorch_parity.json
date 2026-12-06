@@ -1,0 +1,26 @@
+{
+  "source": "stored_notebook_outputs",
+  "notebook": "notebooks/02_Gestify_ExecuTorch.ipynb",
+  "notebook_sha256": "985867b9511ea614e96aa37372ca38f715d369bc338c7bd22b22c8d7226aaba9",
+  "run_id": "20261206T172210_329513Z",
+  "precision": "FP32",
+  "backend": "XNNPACK",
+  "pte_size_bytes": 8931632,
+  "single_image_max_abs_diff": 9.5367431640625e-06,
+  "test_images": 1200,
+  "top1_agreement": 1.0,
+  "max_logit_diff_test": 4.220008850097656e-05,
+  "pytorch_fp32": {
+    "accuracy": 0.97417,
+    "macro_f1": 0.97427
+  },
+  "executorch_fp32": {
+    "accuracy": 0.97417,
+    "macro_f1": 0.97427
+  },
+  "versions": {
+    "python": "3.13.16",
+    "torch": "2.15.0+cu132",
+    "executorch": "1.6.0"
+  }
+}

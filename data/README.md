@@ -4,7 +4,11 @@ Fuente pública adaptada para clasificación: [cj-mills/hagrid-classification-51
 
 La [revisión fijada](https://huggingface.co/datasets/cj-mills/hagrid-classification-512p-no-gesture-150k/tree/70afa88ad4d25ce1402e76b6f6b10c00eb44e7fa) (`70afa88…`, en `configs/config.json`) contiene los ocho archivos Parquet cuyos nombres aparecen en la salida del cuaderno. Es la versión actual del dataset, sin cambios desde mayo de 2023. La corrida original consultó el dataset sin fijar revisión.
 
-## Cómo generar las imágenes y el manifiesto (GV-04)
+## Manifiesto de la ejecución definitiva
+
+La ejecución `20261206T172210_329513Z` del [cuaderno 01](../notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) guardó `dataset_manifest.csv` (apartado 9.2): las 12.000 imágenes con split, clase, etiqueta, índice original, ruta y SHA-256 del JPEG, más `test.zip` con las 1.200 imágenes de test. El cuaderno 02 comprueba esos SHA-256 antes de exportar. Ese manifiesto es el oficial; está en Drive y se sube con GV-19.
+
+## Regenerar las imágenes sin Drive (opcional)
 
 ```bash
 pip install -r requirements/training.txt
@@ -12,7 +16,7 @@ python scripts/prepare_dataset.py                 # 12.000 imágenes en gestify_
 python scripts/prepare_dataset.py --splits test   # solo guarda las 1.200 de Test (el manifiesto sigue completo)
 ```
 
-El script reproduce las celdas 10, 12 y 14 del [cuaderno 01](../notebooks/01_datos_y_entrenamiento.ipynb): mismas 12 clases y orden, 1.000 imágenes por clase con `np.random.default_rng(42)`, reparto 700/200/100 por clase, descarte de duplicados exactos por SHA-256 de los píxeles RGB y JPEG calidad 95. Se comprobó con una réplica sintética del dataset que produce los mismos archivos, byte a byte, que el cuaderno. La única diferencia es que borra `gestify_dataset/` antes de escribir, para no mezclar corridas.
+El script reproduce los apartados 2.1 a 2.3 del [cuaderno 01](../notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb): mismas 12 clases y orden, 1.000 imágenes por clase con `np.random.default_rng(42)`, reparto 700/200/100 por clase, descarte de duplicados exactos por SHA-256 de los píxeles RGB y JPEG calidad 95. Se comprobó con una réplica sintética del dataset que produce los mismos archivos, byte a byte, que el cuaderno. La única diferencia es que borra `gestify_dataset/` antes de escribir, para no mezclar corridas.
 
 ## Verificación
 
