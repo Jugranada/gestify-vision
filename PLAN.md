@@ -34,7 +34,7 @@ El entrenamiento, la evaluación en test, la exportación y el benchmark ya est�
 
 | Riesgo | Paso de resolución | Responsable |
 |---|---|---|
-| Los artefactos de la ejecución solo están en el Drive de Mariana | Compartir el ZIP o la carpeta con el grupo el 7 de diciembre y subir `.pth` y `.pte` al repo | Mariana y Juan Esteban |
+| Los artefactos de la ejecución solo están en el Drive de Mariana | Resuelto el 8 de diciembre: `.pth`, `.pte`, reportes y manifiesto en el repo; `test.zip` en la Release v1.0 | Mariana y Juan Esteban |
 | La interfaz preprocesa distinto que la evaluación (el `app.py` del profe usa `PIL.resize` + NumPy) | Usar exactamente la transformación de evaluación (`Resize((224, 224))` de torchvision + `ToTensor` + `Normalize`), como el cuaderno 02 | Thomas |
 | Sesión de Colab desconectada o enlace de Gradio caído durante la sustentación | Llegar con la sesión abierta, probarla antes de entrar y tener el video de respaldo | Thomas |
 | `executorch` 1.6.0 cambia la versión de PyTorch en Colab | Instalar todo al inicio y reiniciar la sesión una sola vez, como indica la guía del profe | Thomas |

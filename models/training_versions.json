@@ -1,0 +1,8 @@
+{
+  "torch": "2.14.1+cu130",
+  "torchvision": "0.29.1+cu130",
+  "datasets": "4.8.5",
+  "numpy": "2.4.6",
+  "scikit-learn": "1.6.1",
+  "pillow": "11.3.0"
+}

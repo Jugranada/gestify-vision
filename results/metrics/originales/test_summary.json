@@ -1,0 +1,10 @@
+{
+  "n_test": 1200,
+  "test_loss": 0.09068033688158418,
+  "accuracy": 0.9741666666666666,
+  "balanced_accuracy": 0.9741666666666665,
+  "macro_f1": 0.9742697408487011,
+  "correct": 1169,
+  "best_epoch": 18,
+  "best_valid_macro_f1": 0.9813057358479417
+}

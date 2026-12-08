@@ -1,2 +1,5 @@
 notebooks/*.ipynb -text
 *.png binary
+*.pth binary
+*.pte binary
+*.pt binary

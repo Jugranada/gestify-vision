@@ -1,0 +1,19 @@
+{
+  "run_id": "20261206T172210_329513Z",
+  "versions": {
+    "torch": "2.15.0",
+    "torchvision": "0.29.1+cu130",
+    "executorch": "1.6.0",
+    "pillow": "11.3.0",
+    "numpy": "2.4.6"
+  },
+  "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu": "x86_64",
+  "best_epoch": 18,
+  "test_count": 1200,
+  "top1_agreement": 1.0,
+  "max_logit_difference": 4.220008850097656e-05,
+  "precision": "FP32",
+  "backend": "XNNPACK"
+}

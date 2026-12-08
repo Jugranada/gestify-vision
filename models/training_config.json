@@ -1,0 +1,49 @@
+{
+    "architecture": "MobileNetV2",
+    "num_classes": 12,
+    "class_names": [
+        "like",
+        "dislike",
+        "stop",
+        "ok",
+        "call",
+        "fist",
+        "rock",
+        "peace",
+        "mute",
+        "three",
+        "four",
+        "no_gesture"
+    ],
+    "gesture_messages": {
+        "like": "Estoy bien",
+        "dislike": "No me siento bien",
+        "stop": "Detener",
+        "ok": "Entendido",
+        "call": "Necesito asistencia",
+        "fist": "Cancelar",
+        "rock": "Necesito cambiar de posición",
+        "peace": "Continuar",
+        "mute": "Silencio",
+        "three": "Necesito agua",
+        "four": "Necesito descansar",
+        "no_gesture": "Gesto no reconocido"
+    },
+    "image_size": 224,
+    "mean": [
+        0.485,
+        0.456,
+        0.406
+    ],
+    "std": [
+        0.229,
+        0.224,
+        0.225
+    ],
+    "epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "best_epoch": 18,
+    "best_valid_macro_f1": 0.9813057358479417
+}

@@ -115,7 +115,7 @@
     "selection_metric": "macro_f1",
     "selected_epoch": 18,
     "checkpoint_path": "models/gestify_mobilenetv2.pth",
-    "checkpoint_sha256": null
+    "checkpoint_sha256": "ca493a0216d3a1330f4dd5bc9349d102dea15dbf40d1141077bf339181ef7375"
   },
   "input": {
     "width": 224,

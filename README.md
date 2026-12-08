@@ -65,6 +65,19 @@ Las predicciones de ExecuTorch coinciden con las de PyTorch en el 100 % del test
 
 Demo: interfaz de Gradio en Colab con enlace público, siguiendo la guía corregida del profesor (pendiente, [docs/INTERFAZ.md](docs/INTERFAZ.md)).
 
+### Artefactos de la ejecución definitiva
+
+| Qué | Dónde | SHA-256 |
+| --- | --- | --- |
+| Pesos PyTorch (época 18) | [`models/gestify_mobilenetv2.pth`](models/README.md) | `ca493a02…81ef7375` |
+| Modelo ExecuTorch FP32 + XNNPACK | [`models/gestify_mobilenetv2.pte`](models/README.md) | `7e362b80…529684eb` |
+| Configuración, historial y versiones del entrenamiento | [`models/`](models/README.md) | — |
+| Reportes originales (predicciones por imagen, matriz, benchmark) | [`results/metrics/originales/`](results/README.md#archivos-originales-de-la-ejecución) | — |
+| Manifiesto de las 12.000 imágenes | [`data/manifests/dataset_manifest.csv`](data/manifests/README.md) | uno por imagen |
+| 1.200 imágenes de test (`test.zip`, 53 MB) | [Release v1.0](https://github.com/Jugranada/gestify-vision/releases/tag/v1.0) | en el manifiesto |
+
+Los hashes completos están en [`models/SHA256SUMS`](models/SHA256SUMS). Con estos archivos, el `.pth` y el `.pte` reproducen las 1.200 predicciones guardadas del test ([verificación](models/README.md#verificación-hecha-al-subirlos-8-de-diciembre)).
+
 ## Estructura
 
 ```
@@ -87,9 +100,11 @@ gestify-vision/
 
 ## Cómo reproducir
 
+Para usar o evaluar el modelo no hace falta entrenar: los pesos están en `models/` y las imágenes de test en la [Release v1.0](https://github.com/Jugranada/gestify-vision/releases/tag/v1.0). Volver a correr el cuaderno 01 crea una ejecución nueva, con pesos y cifras que pueden variar un poco respecto a las reportadas.
+
 1. **Entrenamiento y evaluación** — [cuaderno 01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) en Colab con GPU (unos 34 minutos). Guarda la ejecución en `MyDrive/GestifyVision/runs/<RUN_ID>/` con pesos, configuración, historial, manifiesto, `test.zip` y reportes, y actualiza `latest_run.txt`.
 2. **Exportación y benchmark** — [cuaderno 02](notebooks/02_Gestify_ExecuTorch.ipynb) en una sesión aparte de Colab con CPU. Recupera la ejecución de Drive (o del ZIP), verifica los SHA-256 del test, exporta el `.pte`, compara con PyTorch y mide latencia y RAM. Instala `executorch` 1.6.0 (exige `torch` 2.15.0), así que hay que reiniciar la sesión tras la instalación.
-3. **Interfaz** — app de Gradio en Colab con el `.pte` ([docs/INTERFAZ.md](docs/INTERFAZ.md), `requirements/interface.txt`).
+3. **Interfaz** — app de Gradio en Colab con el `.pte` de `models/` y el `test.zip` de la Release ([docs/INTERFAZ.md](docs/INTERFAZ.md), `requirements/interface.txt`).
 
 Pruebas ligeras (no necesitan PyTorch):
 
