@@ -63,7 +63,7 @@ class ContractTests(unittest.TestCase):
         reduction_schema = self.validator("benchmark").schema["properties"]["reduction_percent"]
         Draft202012Validator(reduction_schema).validate({"file_size": -3, "ram": -10, "latency": 5})
 
-    @unittest.skipUnless(MANIFEST.is_file(), "GV-04: manifiesto real aún pendiente")
+    @unittest.skipUnless(MANIFEST.is_file(), "hagrid.json es opcional (scripts/prepare_dataset.py); el manifiesto oficial lo prueba test_artifacts")
     def test_real_manifest_counts_ids_and_hashes(self):
         manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
         self.validator("dataset").validate(manifest)

@@ -12,7 +12,7 @@ Estos contratos fijan órdenes, nombres y unidades de los traspasos. Los cambios
 
 ## Configuración
 
-La fuente es [configs/config.json](../../configs/config.json). `classes` está indexado por `id` de 0 a 11 y conserva el `hagrid_label_id` original para la adquisición. `dataset.revision` identifica la revisión de reconstrucción fijada para este repositorio. La corrida archivada no especificó revisión en `load_dataset`; la correspondencia exacta se verificará con el manifiesto. `model.checkpoint_sha256` permanece nulo hasta recuperar los pesos.
+La fuente es [configs/config.json](../../configs/config.json). `classes` está indexado por `id` de 0 a 11 y conserva el `hagrid_label_id` original para la adquisición. `dataset.revision` identifica la revisión de reconstrucción fijada para este repositorio. La corrida archivada no especificó revisión en `load_dataset`; la correspondencia exacta se verificará con el manifiesto. `model.checkpoint_sha256` es el SHA-256 de `models/gestify_mobilenetv2.pth` de la ejecución `20261206T172210_329513Z`.
 
 ## Dataset
 

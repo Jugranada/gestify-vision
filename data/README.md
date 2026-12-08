@@ -6,7 +6,7 @@ La [revisión fijada](https://huggingface.co/datasets/cj-mills/hagrid-classifica
 
 ## Manifiesto de la ejecución definitiva
 
-La ejecución `20261206T172210_329513Z` del [cuaderno 01](../notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) guardó `dataset_manifest.csv` (apartado 9.2): las 12.000 imágenes con split, clase, etiqueta, índice original, ruta y SHA-256 del JPEG, más `test.zip` con las 1.200 imágenes de test. El cuaderno 02 comprueba esos SHA-256 antes de exportar. Ese manifiesto es el oficial; está en Drive y se sube con GV-19.
+La ejecución `20261206T172210_329513Z` del [cuaderno 01](../notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) guardó `dataset_manifest.csv` (apartado 9.2): las 12.000 imágenes con split, clase, etiqueta, índice original, ruta y SHA-256 del JPEG, más `test.zip` con las 1.200 imágenes de test. El cuaderno 02 comprueba esos SHA-256 antes de exportar. Ese manifiesto es el oficial y está en [`manifests/dataset_manifest.csv`](manifests/dataset_manifest.csv). El `test.zip` está en la [Release v1.0](https://github.com/Jugranada/gestify-vision/releases/tag/v1.0); cada imagen se puede comprobar contra su SHA-256 del manifiesto.
 
 ## Regenerar las imágenes sin Drive (opcional)
 
