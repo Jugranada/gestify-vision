@@ -200,4 +200,4 @@ Las métricas describen el rendimiento sobre la partición por imagen del proyec
 
 La base original HaGRID es de Alexander Kapitanov, Andrey Makhlyarchuk y Karina Kvanchiani. La adaptación para clasificación es de Christian Mills y está publicada bajo CC BY-SA 4.0. [HaGRID original](https://github.com/hukenovs/hagrid) · [Adaptación empleada](https://huggingface.co/datasets/cj-mills/hagrid-classification-512p-no-gesture-150k)
 
-El flujo de exportación y despliegue sigue los materiales «Clase 12 – ExecuTorch» y «Parte 2 · Despliegue con Gradio» del profesor Lucas Iturriago. La organización del trabajo tomó como referencia el repositorio Proyecto_PLN. [Guía del profesor](docs/REQUERIMIENTOS_PROFESOR.md) · [Proyecto_PLN](https://github.com/sillHD/Proyecto_PLN/tree/main)
+El flujo de exportación y despliegue sigue los materiales «Clase 12 – ExecuTorch» y «Parte 2 · Despliegue con Gradio» del profesor Lucas Iturriago. La organización del trabajo tomó como referencia. [Guía del profesor](docs/REQUERIMIENTOS_PROFESOR.md).
