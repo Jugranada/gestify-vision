@@ -1,9 +1,9 @@
 # Interfaz de predicción en Colab (Gradio con share=True, como la guía "Parte 2" del profesor).
-# executorch 1.6.0 exige torch==2.15.0: en Colab, instalar y reiniciar la sesión una sola vez.
+# El cuaderno 03 instala primero las ruedas CPU de PyTorch y torchvision.
 torch==2.15.0
-torchvision
+torchvision==0.29.2
 executorch==1.6.0
 gradio==6.32.0
-gradio_client
+gradio_client==2.7.2
 pillow
 numpy
