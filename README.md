@@ -1,5 +1,9 @@
 # Gestify Vision ✋
 
+**[Abrir la demo en vivo](https://1a829408de9b00ec85.gradio.live/)** · [Abrir el cuaderno 03 en Colab](https://colab.research.google.com/github/Jugranada/gestify-vision/blob/bdf2261af34e20708c9e5276a44b73986fdac803/notebooks/03_Gestify_Interfaz_Colab.ipynb)
+
+El enlace de Gradio funciona mientras la sesión de Colab está activa. Si caduca, ejecuta el cuaderno 03 en CPU para generar un enlace nuevo.
+
 Reconocimiento de gestos estáticos de la mano con visión por computador, para que una persona pueda hacer solicitudes simples sin tocar un teclado, un mouse o una pantalla.
 
 Proyecto final de **Procesamiento Digital de Imágenes**, Universidad Nacional de Colombia, sede Manizales. Tarea: **clasificación multiclase de imágenes** (11 gestos + `no_gesture`) · PyTorch → ExecuTorch → interfaz Gradio en Google Colab. Entrega y sustentación: **viernes 11 de diciembre de 2026**.
