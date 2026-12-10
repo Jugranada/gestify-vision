@@ -1,0 +1,188 @@
+{
+  "run_id": "20261206T172210_329513Z",
+  "seed": 42,
+  "sample_count": 20,
+  "matches_reference": 20,
+  "test_selector": {
+    "relative_path": "test/fist/15809.jpg",
+    "matches_reference": true
+  },
+  "passed": true,
+  "predictions": [
+    {
+      "relative_path": "test/fist/15809.jpg",
+      "true_class": "fist",
+      "expected_class": "fist",
+      "predicted_class": "fist",
+      "message": "Cancelar",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/call/4482.jpg",
+      "true_class": "call",
+      "expected_class": "call",
+      "predicted_class": "call",
+      "message": "Necesito asistencia",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/mute/38722.jpg",
+      "true_class": "mute",
+      "expected_class": "mute",
+      "predicted_class": "mute",
+      "message": "Silencio",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/mute/35000.jpg",
+      "true_class": "mute",
+      "expected_class": "mute",
+      "predicted_class": "mute",
+      "message": "Silencio",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/like/32075.jpg",
+      "true_class": "like",
+      "expected_class": "like",
+      "predicted_class": "like",
+      "message": "Estoy bien",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/fist/19351.jpg",
+      "true_class": "fist",
+      "expected_class": "fist",
+      "predicted_class": "fist",
+      "message": "Cancelar",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/fist/14428.jpg",
+      "true_class": "fist",
+      "expected_class": "fist",
+      "predicted_class": "fist",
+      "message": "Cancelar",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/three/126486.jpg",
+      "true_class": "three",
+      "expected_class": "three",
+      "predicted_class": "three",
+      "message": "Necesito agua",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/dislike/8450.jpg",
+      "true_class": "dislike",
+      "expected_class": "dislike",
+      "predicted_class": "dislike",
+      "message": "No me siento bien",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/peace/95221.jpg",
+      "true_class": "peace",
+      "expected_class": "peace",
+      "predicted_class": "peace",
+      "message": "Continuar",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/call/5268.jpg",
+      "true_class": "call",
+      "expected_class": "call",
+      "predicted_class": "call",
+      "message": "Necesito asistencia",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/call/4969.jpg",
+      "true_class": "call",
+      "expected_class": "call",
+      "predicted_class": "call",
+      "message": "Necesito asistencia",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/dislike/9188.jpg",
+      "true_class": "dislike",
+      "expected_class": "dislike",
+      "predicted_class": "dislike",
+      "message": "No me siento bien",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/like/31230.jpg",
+      "true_class": "like",
+      "expected_class": "like",
+      "predicted_class": "like",
+      "message": "Estoy bien",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/like/33037.jpg",
+      "true_class": "like",
+      "expected_class": "like",
+      "predicted_class": "like",
+      "message": "Estoy bien",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/stop/113868.jpg",
+      "true_class": "stop",
+      "expected_class": "stop",
+      "predicted_class": "stop",
+      "message": "Detener",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/call/4659.jpg",
+      "true_class": "call",
+      "expected_class": "call",
+      "predicted_class": "call",
+      "message": "Necesito asistencia",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/three/128966.jpg",
+      "true_class": "three",
+      "expected_class": "three",
+      "predicted_class": "three",
+      "message": "Necesito agua",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/like/28928.jpg",
+      "true_class": "like",
+      "expected_class": "like",
+      "predicted_class": "like",
+      "message": "Estoy bien",
+      "matches_reference": true
+    },
+    {
+      "relative_path": "test/peace/94986.jpg",
+      "true_class": "peace",
+      "expected_class": "peace",
+      "predicted_class": "peace",
+      "message": "Continuar",
+      "matches_reference": true
+    }
+  ],
+  "environment": {
+    "location": "local CPU",
+    "torch": "2.15.0+cpu",
+    "torchvision": "0.29.2+cpu",
+    "executorch": "1.6.0",
+    "gradio": "6.32.0",
+    "gradio_client": "2.7.2"
+  },
+  "runtime_sweep": {
+    "path": "ExecuTorchClassifier en CPU",
+    "sample_count": 1200,
+    "matches_reference": 1200,
+    "correct_against_ground_truth": 1169,
+    "neutral_messages_checked": 104
+  }
+}

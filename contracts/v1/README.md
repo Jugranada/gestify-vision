@@ -28,7 +28,7 @@ Cada imagen se convierte a RGB, se redimensiona bilinealmente a 224 × 224, se e
 
 `class_id`, `class_name` y `gesture_name` identifican la clase de mayor probabilidad. `probabilities` es una lista ordenada de 12 valores [0, 1], cuya suma es aproximadamente 1. `confidence` equivale a la probabilidad de `class_id`. `inference_time_ms` se mide en milisegundos durante la ejecución del modelo.
 
-`recognized` es verdadero para gestos de comunicación con confianza igual o mayor al umbral. Si la clase es `no_gesture` o la confianza queda por debajo del umbral, `message` toma «Gesto no reconocido» y `rejection_reason` permite distinguir el motivo. Cuando coinciden los motivos se conserva `no_gesture`. El umbral inicial de 0,70 está pendiente de validación.
+La clase `no_gesture` da `recognized: false`, el mensaje «Gesto no reconocido» y el motivo `no_gesture`. Si la configuración marca el umbral como validado, una confianza inferior en un gesto de comunicación da el motivo `low_confidence`. En la ejecución actual el umbral de 0,70 está pendiente de validación y la interfaz lo usa como aviso visual. El mensaje conserva la clase predicha en ese caso.
 
 ## Evaluación
 

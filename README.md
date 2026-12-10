@@ -1,5 +1,9 @@
 # Gestify Vision ✋
 
+**[Abrir la demo en vivo](https://1a829408de9b00ec85.gradio.live/)** · [Abrir el cuaderno 03 en Colab](https://colab.research.google.com/github/Jugranada/gestify-vision/blob/bdf2261af34e20708c9e5276a44b73986fdac803/notebooks/03_Gestify_Interfaz_Colab.ipynb)
+
+El enlace de Gradio funciona mientras la sesión de Colab está activa. Si caduca, ejecuta el cuaderno 03 en CPU para generar un enlace nuevo.
+
 Reconocimiento de gestos estáticos de la mano con visión por computador, para que una persona pueda hacer solicitudes simples sin tocar un teclado, un mouse o una pantalla.
 
 Proyecto final de **Procesamiento Digital de Imágenes**, Universidad Nacional de Colombia, sede Manizales. Tarea: **clasificación multiclase de imágenes** (11 gestos + `no_gesture`) · PyTorch → ExecuTorch → interfaz Gradio en Google Colab. Entrega y sustentación: **viernes 11 de diciembre de 2026**.
@@ -63,7 +67,7 @@ Ejecución definitiva `20261206T172210_329513Z` (cuadernos [01](notebooks/01_Ges
 
 Las predicciones de ExecuTorch coinciden con las de PyTorch en el 100 % del test. Curvas, matriz de confusión, ejemplos y gráficas del benchmark en [results/](results/README.md); protocolos en [docs/EVALUACION.md](docs/EVALUACION.md) y [docs/EXPORTACION.md](docs/EXPORTACION.md).
 
-Demo: interfaz de Gradio en Colab con enlace público, siguiendo la guía corregida del profesor (pendiente, [docs/INTERFAZ.md](docs/INTERFAZ.md)).
+Demo: [cuaderno 03 de Gradio en Colab](notebooks/03_Gestify_Interfaz_Colab.ipynb), con el modelo `.pte`, selector del test oficial y carga de imágenes. El cuaderno genera el enlace público temporal y comprueba las predicciones mediante `gradio_client`. [Guía de la interfaz](docs/INTERFAZ.md).
 
 ### Artefactos de la ejecución definitiva
 
@@ -84,7 +88,9 @@ Los hashes completos están en [`models/SHA256SUMS`](models/SHA256SUMS). Con est
 gestify-vision/
 ├── notebooks/
 │   ├── 01_Gestify_Entrenamiento_Evaluacion.ipynb   # datos, entrenamiento, curvas, test y respaldo en Drive
-│   └── 02_Gestify_ExecuTorch.ipynb                 # exportación FP32, paridad y benchmark
+│   ├── 02_Gestify_ExecuTorch.ipynb                 # exportación FP32, paridad y benchmark
+│   └── 03_Gestify_Interfaz_Colab.ipynb             # instalación, catálogo, demo y verificación
+├── app.py                # interfaz Gradio con ExecuTorch
 ├── configs/config.json   # fuente única: clases, mensajes, preprocesamiento, revisión del dataset
 ├── contracts/v1/         # esquemas JSON de lo que se intercambia
 ├── src/gestify/          # código compartido: configuración, dataset, transformaciones, modelo, métricas
@@ -104,7 +110,7 @@ Para usar o evaluar el modelo no hace falta entrenar: los pesos están en `model
 
 1. **Entrenamiento y evaluación** — [cuaderno 01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) en Colab con GPU (unos 34 minutos). Guarda la ejecución en `MyDrive/GestifyVision/runs/<RUN_ID>/` con pesos, configuración, historial, manifiesto, `test.zip` y reportes, y actualiza `latest_run.txt`.
 2. **Exportación y benchmark** — [cuaderno 02](notebooks/02_Gestify_ExecuTorch.ipynb) en una sesión aparte de Colab con CPU. Recupera la ejecución de Drive (o del ZIP), verifica los SHA-256 del test, exporta el `.pte`, compara con PyTorch y mide latencia y RAM. Instala `executorch` 1.6.0 (exige `torch` 2.15.0), así que hay que reiniciar la sesión tras la instalación.
-3. **Interfaz** — app de Gradio en Colab con el `.pte` de `models/` y el `test.zip` de la Release ([docs/INTERFAZ.md](docs/INTERFAZ.md), `requirements/interface.txt`).
+3. **Interfaz** — abrir el [cuaderno 03](notebooks/03_Gestify_Interfaz_Colab.ipynb) en Colab y ejecutar las celdas en un entorno CPU. El cuaderno descarga y verifica `test.zip`, carga el `.pte` y genera un enlace de Gradio. [Ejecución local y verificación](docs/INTERFAZ.md).
 
 Pruebas ligeras (no necesitan PyTorch):
 

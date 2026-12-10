@@ -9,7 +9,7 @@ Una persona con dificultades del habla o movilidad reducida que conserva control
 | ID | Requisito | Aceptación |
 |---|---|---|
 | RF-01 | Clasificación multiclase | Una imagen RGB produce 12 logits en el orden fijo de [la configuración](configs/config.json). |
-| RF-02 | Identificación de gesto y mensaje | Cada resultado aceptado muestra el gesto y su mensaje, además de confianza y probabilidades. `no_gesture` y la baja confianza muestran «Gesto no reconocido». |
+| RF-02 | Identificación de gesto y mensaje | Cada predicción muestra gesto, mensaje, confianza y probabilidades. `no_gesture` muestra «Gesto no reconocido». Una confianza baja genera un aviso mientras el umbral esté pendiente de validación. |
 | RF-03 | Entrada interactiva | La interfaz acepta imágenes en la demo y habilita webcam cuando el entorno lo permita. Una entrada inválida recibe un mensaje claro. |
 | RF-04 | Evaluación cuantitativa | Se restaura el checkpoint elegido en Valid y se reportan sobre Test pérdida, Accuracy, Macro Accuracy, Macro F1, métricas por clase y matriz de confusión. |
 | RF-05 | Exportación y comparación | El `.pte` Float32 procede del mismo checkpoint, ejecuta con ExecuTorch Runtime y tiene evidencia de paridad, latencia, RAM y tamaño frente al original. |

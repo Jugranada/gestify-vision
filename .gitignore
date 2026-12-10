@@ -8,6 +8,8 @@ __pycache__/
 
 # Imágenes (se regeneran con scripts/prepare_dataset.py)
 gestify_dataset/
+gestify_test/
+test.zip
 data/raw/
 data/processed/
 
