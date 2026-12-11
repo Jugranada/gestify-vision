@@ -4,7 +4,7 @@
 Universidad Nacional de Colombia · Sede Manizales · 2026-2  
 Sustentación · 11 de diciembre de 2026
 
-[**Abrir la demo pública en Gradio**](https://1a829408de9b00ec85.gradio.live/) · [Ejecutar el cuaderno 03 en Colab](https://colab.research.google.com/github/Jugranada/gestify-vision/blob/bdf2261af34e20708c9e5276a44b73986fdac803/notebooks/03_Gestify_Interfaz_Colab.ipynb)
+[**Abrir la demo pública en Gradio**](https://1d8c6cfbf7fa114f50.gradio.live/) · [Ejecutar el cuaderno 03 en Colab](https://colab.research.google.com/github/Jugranada/gestify-vision/blob/main/notebooks/03_Gestify_Interfaz.ipynb) · [Presentación](docs/Presentación_GestifyVision.pdf)
 
 El enlace de Gradio depende de la sesión que aloja la aplicación. El cuaderno 03 permite generar un enlace nuevo en un entorno CPU.
 
@@ -144,7 +144,7 @@ La API local de Gradio reprodujo **20 de 20 predicciones archivadas** y el runti
 | --- | --- |
 | Entrenar y evaluar | Ejecutar el cuaderno 01 en Colab con GPU. Genera los pesos, las curvas, las métricas, el manifiesto y el respaldo de la ejecución en Drive. [Cuaderno 01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) |
 | Exportar y medir | Ejecutar el cuaderno 02 en una sesión CPU aparte. Recupera el respaldo, verifica test, genera el `.pte` y compara PyTorch con ExecuTorch 1.6.0. Si Colab solicita reiniciar tras la instalación, continuar desde el apartado 14.1. [Cuaderno 02](notebooks/02_Gestify_ExecuTorch.ipynb) |
-| Lanzar la demo | Ejecutar el cuaderno 03 en Colab con CPU. Clona el repo, instala las dependencias, descarga y verifica `test.zip`, y abre Gradio con `share=True`. [Cuaderno 03]([notebooks/03_Gestify_Interfaz_Colab.ipynb] |
+| Lanzar la demo | Ejecutar el cuaderno 03 en Colab con CPU. Clona el repo, instala las dependencias, descarga y verifica `test.zip`, y abre Gradio con `share=True`, con una guía de los 12 gestos y sus mensajes. [Cuaderno 03](notebooks/03_Gestify_Interfaz.ipynb) |
 
 [Consultar presentación del proyecto](docs/Presentación_GestifyVision.pdf)
 
@@ -203,4 +203,4 @@ Las métricas describen el rendimiento sobre la partición por imagen del proyec
 
 La base original HaGRID es de Alexander Kapitanov, Andrey Makhlyarchuk y Karina Kvanchiani. La adaptación para clasificación es de Christian Mills y está publicada bajo CC BY-SA 4.0. [HaGRID original](https://github.com/hukenovs/hagrid) · [Adaptación empleada](https://huggingface.co/datasets/cj-mills/hagrid-classification-512p-no-gesture-150k)
 
-El flujo de exportación y despliegue sigue los materiales «Clase 12 – ExecuTorch» y «Parte 2 · Despliegue con Gradio» del profesor Lucas Iturriago. La organización del trabajo tomó como referencia. [Guía del profesor](docs/REQUERIMIENTOS_PROFESOR.md).
+El flujo de exportación y despliegue sigue los materiales «Clase 12 – ExecuTorch» y «Parte 2 · Despliegue con Gradio» del profesor Lucas Iturriago. [Guía del profesor](docs/REQUERIMIENTOS_PROFESOR.md)
