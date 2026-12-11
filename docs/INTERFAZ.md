@@ -6,7 +6,7 @@ La interfaz usa el modelo de la ejecución `20261206T172210_329513Z` en CPU. [`a
 
 ## Ejecutar en Colab
 
-Abre el [cuaderno 03](../notebooks/03_Gestify_Interfaz_Colab.ipynb) en un entorno CPU nuevo y ejecuta sus celdas. El cuaderno recupera el repositorio, instala el entorno, verifica `test.zip` contra la [Release v1.0](https://github.com/Jugranada/gestify-vision/releases/tag/v1.0) y lanza Gradio con `share=True`. La última celda compara 20 predicciones de la API con el registro original. El enlace público es temporal y depende de la sesión que aloja la app.
+Abre el [cuaderno 03](../notebooks/03_Gestify_Interfaz.ipynb) en un entorno CPU nuevo y ejecuta sus celdas. El cuaderno recupera el repositorio, instala el entorno, verifica `test.zip` contra la [Release v1.0](https://github.com/Jugranada/gestify-vision/releases/tag/v1.0) y lanza Gradio con `share=True`. Además agrega a la interfaz una «Guía de gestos y mensajes» con una imagen de ejemplo del test por clase. La última celda compara 20 predicciones de la API con el registro original. El enlace público es temporal y depende de la sesión que aloja la app.
 
 ## Ejecutar en CPU local
 
