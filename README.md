@@ -144,7 +144,10 @@ La API local de Gradio reprodujo **20 de 20 predicciones archivadas** y el runti
 | --- | --- |
 | Entrenar y evaluar | Ejecutar el cuaderno 01 en Colab con GPU. Genera los pesos, las curvas, las métricas, el manifiesto y el respaldo de la ejecución en Drive. [Cuaderno 01](notebooks/01_Gestify_Entrenamiento_Evaluacion.ipynb) |
 | Exportar y medir | Ejecutar el cuaderno 02 en una sesión CPU aparte. Recupera el respaldo, verifica test, genera el `.pte` y compara PyTorch con ExecuTorch 1.6.0. Si Colab solicita reiniciar tras la instalación, continuar desde el apartado 14.1. [Cuaderno 02](notebooks/02_Gestify_ExecuTorch.ipynb) |
-| Lanzar la demo | Ejecutar el cuaderno 03 en Colab con CPU. Clona el repo, instala las dependencias, descarga y verifica `test.zip`, y abre Gradio con `share=True`. [Cuaderno 03](notebooks/03_Gestify_Interfaz_Colab.ipynb) |
+| Lanzar la demo | Ejecutar el cuaderno 03 en Colab con CPU. Clona el repo, instala las dependencias, descarga y verifica `test.zip`, y abre Gradio con `share=True`. [Cuaderno 03]([notebooks/03_Gestify_Interfaz_Colab.ipynb] |
+
+[Consultar presentación del proyecto](docs/Presentacion_GestifyVision.pdf)
+
 
 Para usar la interfaz se pueden recuperar directamente los modelos de la ejecución definitiva. Volver a entrenar genera una ejecución nueva cuyos resultados pueden variar.
 
